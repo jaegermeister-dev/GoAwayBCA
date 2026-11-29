@@ -1,47 +1,209 @@
 name: Bug report
-description: Report an installation, driver, menu or application problem.
-title: "[Bug] "
+description: Report an installation, boot, driver, macOS, storage or application problem.
+title: '[Bug] '
 body:
-  - type: markdown
-    attributes:
-      value: "Please read README.md and docs/REPORTING.md first. Review logs for personal information before sharing. T2-specific support is not provided."
-  - type: input
-    id: app_version
-    attributes:
-      label: GoAwayBCA version
-      placeholder: "0.1.0-beta.1"
-    validations:
-      required: true
-  - type: input
-    id: mac
-    attributes:
-      label: Mac model identifier and macOS version
-    validations:
-      required: true
-  - type: input
-    id: windows
-    attributes:
-      label: Windows version, edition, architecture and ISO build
-    validations:
-      required: true
-  - type: textarea
-    id: reproduce
-    attributes:
-      label: Steps, exact error and expected result
-    validations:
-      required: true
-  - type: textarea
-    id: layout
-    attributes:
-      label: Storage and other installed operating systems
-      description: "Include drive model/sector size if known, partition layout, existing installations, their installation methods and installation order."
-  - type: textarea
-    id: boot
-    attributes:
-      label: Startup picker and driver results
-      description: "Include OpenCore version if used, native Option/Alt picker results, whether drivers completed, and what happened after restarting."
-  - type: textarea
-    id: reports
-    attributes:
-      label: Logs, diagnostic report and screenshots
-      description: "Review attachments for personal information. Do not attach credentials or full disk images."
+- type: markdown
+  attributes:
+    value: 'Please describe what you observed, including the exact error and what still works. GoAwayBCA
+      finishing deployment is different from Windows reaching its desktop.
+
+
+      Write **Unknown** for details you cannot determine. You do not need to reinstall, erase partitions,
+      remove OpenCore, disable SIP or repeat a risky operation just to submit a report. T2-specific support
+      is not provided.
+
+
+      Reports are public. Review attachments for personal information. Do not include passwords, private
+      keys, product keys, serial numbers or full disk images.'
+- type: input
+  id: app_version
+  attributes:
+    label: GoAwayBCA version
+    description: Copy the complete version shown by the app, not just "latest". Include the full name
+      of a private test build.
+    placeholder: 'For example: Beta 6'
+  validations:
+    required: true
+- type: input
+  id: mac_model
+  attributes:
+    label: Mac model identifier
+    description: Find Model Identifier in System Information, or run `sysctl -n hw.model` in Terminal.
+      Include relevant hardware upgrades, but not your serial number.
+    placeholder: 'For example: MacBookPro11,5'
+  validations:
+    required: true
+- type: input
+  id: macos
+  attributes:
+    label: macOS version used to run GoAwayBCA
+    description: Include the version and build if known. `sw_vers` in Terminal displays both. If you used
+      multiple macOS installations, identify which was used at each stage.
+  validations:
+    required: true
+- type: textarea
+  id: windows_image
+  attributes:
+    label: Windows version and ISO
+    description: Include Windows version, edition, build, architecture (32/64-bit), ISO filename/source,
+      and whether it was modified. Include the hash-check result if you checked it. Write Not applicable
+      if no Windows image is involved.
+  validations:
+    required: true
+- type: dropdown
+  id: failure_stage
+  attributes:
+    label: Where did the problem occur?
+    options:
+    - Opening or authorising GoAwayBCA
+    - Creating or selecting a destination partition
+    - Downloading drivers or preparing the Windows image
+    - Deploying Windows to the selected partition
+    - Booting Windows or completing Windows setup
+    - Installing drivers or using Windows afterward
+    - Returning to macOS or using OpenCore/OCLP
+    - Creating or running EFI diagnostics
+    - Managing installations or the boot menu
+    - Backup, restore or Saved Files
+    - Other / not sure
+  validations:
+    required: true
+- type: textarea
+  id: actual_result
+  attributes:
+    label: What exactly happened?
+    description: Describe each symptom, quote the complete error, and name the app or screen showing it.
+      Say what still works. For example, describe a frozen screen, missing Wi-Fi, slow graphics or repeated
+      password prompts instead of only saying "it does not work".
+    placeholder: Last successful step; exact error and where it appeared; what stopped working; what still
+      works.
+  validations:
+    required: true
+- type: textarea
+  id: expected_result
+  attributes:
+    label: What did you expect to happen?
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps and changes between attempts
+    description: List what you clicked or ran, in order. Distinguish GoAwayBCA, Apple's Boot Camp Assistant,
+      Microsoft's Windows installer and other tools. Include formatting, partition changes, Terminal commands,
+      repairs or restarts between failure and success. Do not repeat these actions just to report them.
+    placeholder: '1. Starting state and partition preparation tool:
+
+      2. GoAwayBCA choices and last successful step:
+
+      3. Error or symptom:
+
+      4. What I changed afterward, and the result:'
+  validations:
+    required: true
+- type: dropdown
+  id: windows_status
+  attributes:
+    label: How far has this Windows installation actually booted?
+    options:
+    - I have not tried booting it yet
+    - It does not reach Windows setup or the desktop
+    - Windows setup starts but does not finish
+    - Desktop reached; drivers not completed or not checked
+    - Desktop reached and drivers installed; restart not checked
+    - Desktop and drivers work after restarting
+    - Previously worked, but now fails
+    - Not applicable / not sure
+  validations:
+    required: true
+- type: textarea
+  id: boot_setup
+  attributes:
+    label: OpenCore, OCLP and boot-menu setup
+    description: State whether you use OpenCore Legacy Patcher (OCLP), another OpenCore setup, or neither.
+      Give the OCLP app version and booted OpenCore version if known; they are different. Say whether
+      OpenCore is on the internal drive or USB, whether you selected GoAwayBCA's custom menu, the exact
+      startup entry you selected, and results with each route you actually tried. Untried routes are fine;
+      do not uninstall OpenCore for this report.
+    placeholder: OCLP/OpenCore versions or None/Unknown; internal/USB; custom menu on/off; Option/Alt/OpenCore/OpenShell
+      route and entry; results.
+  validations:
+    required: true
+- type: dropdown
+  id: sip
+  attributes:
+    label: SIP state when running GoAwayBCA
+    description: Report what you know; do not change SIP to fill out this form.
+    options:
+    - Enabled
+    - Partially enabled / custom configuration
+    - Disabled
+    - Unknown
+    - Not available on this macOS version
+  validations:
+    required: true
+- type: dropdown
+  id: destination
+  attributes:
+    label: Windows destination
+    options:
+    - Internal drive
+    - External USB drive
+    - Other external connection
+    - Not selected yet / not applicable / unknown
+  validations:
+    required: true
+- type: textarea
+  id: storage
+  attributes:
+    label: Drive and partition layout
+    description: If available, paste `diskutil list` output and identify the intended Windows partition.
+      This command only lists disks. Include drive model/capacity, SATA or NVMe, logical-sector size if
+      known, and any USB adapter/enclosure/hub. Say how you prepared the partition and whether it was
+      exFAT or NTFS. Do not guess or change the layout for the report.
+    placeholder: Current layout; target partition; drive and connection; preparation tool. Before/after
+      layouts if already saved.
+- type: textarea
+  id: existing_systems
+  attributes:
+    label: Existing operating systems and installation order
+    description: List macOS, Windows and Linux installations already on the drive, how they were installed,
+      and their order. Include Windows installs made outside GoAwayBCA and later removals. Write None
+      or Unknown where appropriate.
+  validations:
+    required: true
+- type: textarea
+  id: macos_changes
+  attributes:
+    label: macOS or OCLP root-patch symptoms (if applicable)
+    description: If macOS changed afterward, explain exactly what failed and when. State whether macOS
+      updates, OpenCore changes, NVRAM resets, SIP changes or root-patch changes occurred. Give the patches
+      OCLP reported, whether you reverted/reapplied them, and what that fixed. Include OCLP logs/screenshots
+      if already available. A problem happening afterward does not by itself establish its cause.
+    placeholder: Before/after symptoms; first reboot showing them; route used to boot macOS; updates or
+      changes; patch names and repair results.
+- type: textarea
+  id: authorisation
+  attributes:
+    label: Repeated administrator prompts (if applicable)
+    description: Say how many prompts appeared, which action caused each, whether the app remained open
+      throughout, and whether you cancelled or reopened anything. Include the prompt wording or a screenshot
+      without credentials.
+- type: textarea
+  id: logs
+  attributes:
+    label: Saved log and diagnostic reports
+    description: Use Save Log in GoAwayBCA after the problem, preferably before closing the app. Attach
+      it here, along with Collect Hardware Report output if available. For EFI tests, attach the complete
+      relevant Test-### folder as a ZIP, the GoAwayBCA version, and each test result. If you cannot collect
+      logs or reports, explain what prevents it. No reinstall is required to submit an issue.
+    placeholder: Drag the log/report files here, or explain why they are unavailable. Review them for
+      personal information first.
+  validations:
+    required: true
+- type: textarea
+  id: related_discussion
+  attributes:
+    label: Screenshots and related discussion
+    description: Attach exact error screenshots and link relevant Reddit discussion or previous issues
+      so the history stays together. Do not submit passwords, product keys or full disk images.
