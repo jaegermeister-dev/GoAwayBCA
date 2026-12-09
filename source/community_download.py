@@ -27,9 +27,9 @@ GUIDE = 'READ-ME-FIRST.txt'
 def validate_release(release):
     require(type(release) is dict and release.get('schema') == 1, 'Invalid community release pin')
     publisher.file_spec(release)
-    if release.get('delivery')=='bundled-private-test':
+    if release.get('delivery') in ('bundled','bundled-private-test'):
         require('url' not in release and re.fullmatch(r'private-support/Windows7-Driver-Support-r[1-9][0-9]*\.zip',release.get('asset','')),
-                'Invalid bundled private support-kit location')
+                'Invalid bundled support-kit location')
     else:
         require(release.get('delivery','github')=='github','Unknown support-kit delivery')
         url = publisher.checked_url(release.get('url'))
@@ -48,7 +48,7 @@ def validate_release(release):
 
 def fetch_kit(release,resources,destination,note):
     validate_release(release)
-    if release.get('delivery')!='bundled-private-test':return publisher.fetch(release,destination,note)
+    if release.get('delivery') not in ('bundled','bundled-private-test'):return publisher.fetch(release,destination,note)
     source=Path(resources)/release['asset']
     publisher.regular(source,release)
     destination=Path(destination)
@@ -56,7 +56,7 @@ def fetch_kit(release,resources,destination,note):
     note('Preparing the verified driver installer bundled with GoAwayBCA.')
     with source.open('rb') as incoming,destination.open('xb') as out:shutil.copyfileobj(incoming,out)
     publisher.regular(destination,release)
-    return dict(source='bundled-private-test',asset=release['asset'],bytes=release['bytes'],sha256=release['sha256'])
+    return dict(source=release['delivery'],asset=release['asset'],bytes=release['bytes'],sha256=release['sha256'])
 
 
 def unpack_kit(archive, destination, release):
@@ -99,7 +99,7 @@ def prepare(model, family, resources, session, extraction_tools, note):
     overlay = work/'overlay'; overlay.mkdir(mode=0o700)
     result = community_driver_pack.stage(original['inventory'], original['root'], unpacked/INSTALLER,
         overlay/'BackToSevenSupport', model, family, True)
-    return dict(root=overlay, receipt=dict(source=('bundled-support-and-original-publishers' if release.get('delivery')=='bundled-private-test' else 'GitHub-support-and-original-publishers'),
+    return dict(root=overlay, receipt=dict(source=('bundled-support-and-original-publishers' if release.get('delivery') in ('bundled','bundled-private-test') else 'GitHub-support-and-original-publishers'),
         support=downloaded, recipe_id=recipe['id'], sources=original['inventory']['sources'],
         result=result, drivers_executed=False))
 
@@ -120,7 +120,12 @@ def refresh_installer(result, model, family, resources, session, note, extractio
                     sha256=community_driver_pack.INSTALLER_SHA256)
     try:
         publisher.regular(old, expected)
-        if source.name == 'BackToSevenSupport' and community_driver_pack.recovery_matches(source,model):return result
+        guide = source / GUIDE
+        current_guide = (Path(resources) / 'WINDOWS-7-DRIVERS.txt').read_text(encoding='utf-8')
+        if (source.name == 'BackToSevenSupport' and community_driver_pack.recovery_matches(source,model)
+                and guide.is_file() and not guide.is_symlink()
+                and guide.read_bytes() == current_guide.replace('\n', '\r\n').encode('utf-8')):
+            return result
     except (ValueError, OSError):
         pass
     note('Saved community drivers contain an older or changed setup. Preparing the current verified installer; the saved cache is left untouched.')

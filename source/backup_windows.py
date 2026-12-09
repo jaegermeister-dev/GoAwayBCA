@@ -19,7 +19,7 @@ from install_windows7 import (ROOT, require, info, assert_same_target,
 from installation_records import can_uninstall
 from manage_installations import InstallationManager
 from ntfs_read import Probe
-from product_scope import INSTALL_FAMILIES
+from product_scope import BACKUP_FAMILIES
 from windows_discovery import loader_version, display_name
 
 HISTORY_PATH = '/GoAwayBCA-Backup-History.json'
@@ -46,7 +46,7 @@ def windows_identity(loader):
     if (major, minor) == (10, 0):
         family = 'Windows 11' if build >= 22000 else 'Windows 10'
     require(family is not None, 'This Windows version is not supported by the backup workflow.')
-    require(family in INSTALL_FAMILIES, 'GoAwayBCA backs up Windows 8.1, 10 and 11 only. '
+    require(family in BACKUP_FAMILIES, 'GoAwayBCA backs up Windows 8.1, 10 and 11 only. '
             'This partition contains '+family+'. No backup file was created and no source files were changed.')
     require(family != 'Windows 11' or machine == 0x8664, 'This Windows 11 architecture is not supported.')
     return dict(family=family, architecture=0 if machine == 0x14c else 9, version=list(version))

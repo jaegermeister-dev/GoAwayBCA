@@ -1,4 +1,4 @@
-"""Windows 7 ISO preparation, without a bundled complete Windows image.
+"""Private owner-test ISO preparation, without a bundled complete Windows image.
 
 Only the audited ISO profile is accepted. The compact delta contains matching
 compatibility resources and image metadata; missing Windows resources MUST
@@ -46,7 +46,7 @@ def prepare(resources,stock_wim,session,tool,note):
             and not session.is_symlink(),'Use a canonical private session directory')
     require(delta.stat().st_size==DELTA_BYTES,'Unexpected private compatibility payload size')
     require(hash_file(stock,note,'Verifying original Windows 7 ISO image')==STOCK_WIM_SHA256,
-            'This preparation method requires the expected Windows 7 SP1 x64 ISO. '
+            'Select the supported Windows 7 SP1 x64 ISO. '
             'Other ISO versions/languages are not supported by this preparation profile. No partition was erased.')
     require(hash_file(delta,note,'Verifying Windows 7 compatibility resources')==DELTA_SHA256,
             'Bundled Windows 7 compatibility resources changed; no partition was erased')
@@ -58,7 +58,7 @@ def prepare(resources,stock_wim,session,tool,note):
             'Need at least 4 GiB free to prepare Windows 7 from your ISO')
     destination=session/'iso-preparation';destination.mkdir(mode=0o700)
     output=destination/'install.wim'
-    note('Building the Windows 7 installation source from your selected ISO. '
+    note('Preparing the Windows 7 installation source from your selected ISO. '
          'No complete Windows image is bundled in this app. Normal Windows setup is unchanged.')
     # Export, not apply/recapture: preserve original image metadata, streams,
     # hard links and security descriptors while resolving unchanged resources

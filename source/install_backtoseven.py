@@ -95,11 +95,6 @@ class BackToSevenInstaller(MultiBootInstaller):
         root=self.session/'ntfs-overlay'
         (root/'WinDeploy/installation.json').write_bytes(canonical(make_marker(overlay['record']))+b'\n')
         (root/'WinDeploy/BackToSeven-installation.json').write_bytes(canonical(overlay['record'])+b'\n')
-        # Optional connection tools are never run during
-        # deployment or normal OOBE. Remote access needs the owner's UAC approval.
-        kit=ROOT/'private-test-tools'
-        require(kit.is_dir() and (kit/'Setup-SSH.cmd').is_file(),'Windows 7 installation is not supported in GoAwayBCA Beta 1.')
-        shutil.copytree(kit,root/'BackToSeven-Test-Tools')
         import xml.etree.ElementTree as ET
         binding=ET.Element('BackToSeven')
         record=overlay['record']
@@ -165,7 +160,7 @@ class BackToSevenInstaller(MultiBootInstaller):
         driver_choice=configure_drivers(self.interaction,model)
         self.driver_delivery=driver_preparation.prepare(driver_choice,ROOT,self.session,self.wim,self.interaction,self.note)
         if edition['family']=='Windows 7':
-            phase(self.note,'Verifying and preparing the private Windows 7 source')
+            phase(self.note,'Verifying and preparing the Windows 7 source')
             wim,self.prepared_profile=win7_iso_source.prepare(ROOT,wim,self.session,self.wim,self.note)
             # The selected stock and prepared image must expose the same edition.
             prepared_xml=self.session/'prepared-editions.xml'
@@ -176,7 +171,7 @@ class BackToSevenInstaller(MultiBootInstaller):
             edition=matching[0]
         phase(self.note,'Checking existing Windows installations and boot ownership')
         scan=self.scan();write_receipt(self.session/'installation-scan.json',scan)
-        targets=eligible_targets(inventory(),scan)
+        targets=[item for item in eligible_targets(inventory(),scan) if item['disk'].get('Internal') is True]
         require(targets,'No eligible empty exFAT/NTFS partition. Prepare an empty destination before trying again.')
         target=targets[self.choose(destination_prompt(edition['family']),
             [partition_summary(t['partition'],t['disk']) for t in targets])]
@@ -351,7 +346,7 @@ class BackToSevenInstaller(MultiBootInstaller):
         phase(self.note,'Flushing completed writes to disk');run(['/bin/sync'])
         phase(self.note,'Saving deployment receipt and final EFI hashes')
         receipt.update(status='deployed-awaiting-first-boot',efi_after=tree_manifest(mount));write_receipt(receipt_path,receipt)
-        self.note('Windows 7 deployment is complete.')
+        self.note('DEPLOYMENT COMPLETE. Windows 7 is ready for first boot.')
         self.note('Restart when ready. Select Windows in OpenCore and complete normal Windows setup.')
         self.note('Run C:/BackToSevenSupport/BackToSeven Drivers Installer.exe.')
         self.note('Other installations and OpenCore were preserved. No automatic restart or default-boot change.')

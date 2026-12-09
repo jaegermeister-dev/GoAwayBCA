@@ -80,7 +80,7 @@ def cleanup(snapshot_root, existing, record, other_installations, recovered_chan
 
 def publication(existing, files, record, other_installations, cleanup_changes=()):
     require(not other_installations,
-            'This installation method prepares one Windows installation. '
+            'This method prepares one Windows installation. '
             'An existing Windows installation was found; no partition has been formatted. '
             'Use the separate experimental boot-menu option to review coexistence.')
     original = lifecycle.indexed(existing)

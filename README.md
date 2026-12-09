@@ -2,11 +2,11 @@
 
 **Install and manage Windows on Intel Macs from macOS, without making a USB installer.**
 
-[Download Beta 6](https://github.com/jaegermeister-dev/GoAwayBCA/releases/latest) · [Report an issue](https://github.com/jaegermeister-dev/GoAwayBCA/issues) · [r/GoAwayBCA](https://www.reddit.com/r/GoAwayBCA/) · [Changelog](CHANGELOG.md)
+[Download GoAwayBCA](https://github.com/jaegermeister-dev/GoAwayBCA/releases/latest) · [Report an issue](https://github.com/jaegermeister-dev/GoAwayBCA/issues) · [r/GoAwayBCA](https://www.reddit.com/r/GoAwayBCA/) · [Changelog](CHANGELOG.md)
 
-GoAwayBCA Beta 6 supports installing **Windows 8.1, Windows 10 and Windows 11** to existing internal GPT partitions, with experimental USB destinations using pure EFI booting. It can download drivers, manage installations and maintain a Windows boot menu for multiple installations on the same drive.
+GoAwayBCA Beta 7 installs **Windows 7 SP1 x64, Windows 8, Windows 8.1, Windows 10 and Windows 11** on existing internal GPT partitions using pure EFI. Windows 8.1, 10 and 11 also retain the experimental USB destination option from Beta 6. It can download drivers, manage installations and maintain a Windows boot menu for multiple installations on the same drive.
 
-**Windows 7 and Windows 8 are not yet supported. Support is being actively developed for a future update.**
+Windows 7 uses its Windows boot menu. The MacBookPro11,5 also uses its AMD M370X helper. On an NVMe destination, Windows 8 offers the original optional experimental NVMe driver.
 
 This is beta software. Make a complete backup before using it. Tested configurations are listed below; other configurations are not guaranteed to work.
 
@@ -20,13 +20,15 @@ The existing internal-installation workflow was physically tested with Windows 8
 | MacBookPro11,4 | Mojave, with SIP enabled | NVMe with 4096-byte logical sectors | Multiple installations and switching between them |
 | MacBookPro11,5 | Tahoe | Original SATA-class internal storage | Separate installation/removal cycles; menu work also tested during development |
 
+Windows 7 SP1 x64 installation and driver setup were confirmed on the MacBookPro11,4 NVMe and 11,5 SATA with r35. Function keys and keyboard backlight worked on the 11,4. Built-in camera and Thunderbolt dock Ethernet support are deferred on MacBookPro11,4 and 11,5. Bluetooth discovery worked in testing. Pairing has not been verified. After sleep, Windows can resume with input, SD or dock devices unresponsive until a restart. See the [Windows 7 driver and restart guide](docs/WINDOWS-7-DRIVERS.md).
+
 Monterey was also used during development and testing. This does **not** mean every combination of Mac, macOS, Windows and storage was tested. Sector handling is based on the drive's reported logical sector size, not an assumption that SATA means 512 bytes or NVMe means 4096 bytes.
 
 Windows 11 is available to try with compatibility guidance; it was not part of this physical installation test matrix. Other Mac models receive model-specific guidance and may require diagnostics and fixes. Compatibility database information can be incomplete or inaccurate during beta development.
 
 These are the project owner’s physical tests. Community reports are separate evidence, not an expansion of this confirmed matrix. Beta 2’s new diagnostic firmware was checked in virtual firmware environments with 512/4096-byte sectors and EFI 1.10 as well as newer EFI. Backup/restore and portable USB preparation were checked using disposable filesystem images and both bundled runtimes. **These checks are not physical USB boot or restored-Windows acceptance tests. The new USB and backup/restore features remain experimental and untested on real installations.**
 
-## What Beta 6 includes
+## Included features
 
 - Installation from a Windows ISO directly onto an existing empty exFAT or NTFS partition. No USB installer is required.
 - Mac model confirmation and compatibility guidance using the selected Windows version, detected CPU capabilities, firmware architecture and drive geometry.
@@ -62,7 +64,7 @@ A normal **protective MBR** on a GPT disk is expected and is not the same as a h
 
 ## Install Windows
 
-1. Download and extract **GoAwayBCA-Beta-6.zip**, then open **GoAwayBCA.app**. The app bundles its runtime and tools; you do not need to install Python or a filesystem driver.
+1. Download and extract **GoAwayBCA-Beta-7.zip**, then open **GoAwayBCA.app**. The app bundles its runtime and tools; you do not need to install Python or a filesystem driver.
 2. Approve the macOS administrator prompt and complete the disk-layout check or manual confirmations. See [SIP and disk-layout checks](docs/TROUBLESHOOTING.md#sip-and-disk-layout-checks).
 3. Choose your ISO and click **Start Windows installation**. Confirm your actual Mac model identifier. Do not substitute a different model to bypass a warning.
 4. Follow the edition, compatibility, driver and menu-name prompts. Choose your empty destination partition and carefully review its size and identity before confirming formatting.
@@ -80,17 +82,9 @@ When using the custom menu, its list is refreshed when you install, uninstall or
 
 **EFI backups are not backups of Windows partitions, applications or personal files.**
 
-## New in Beta 6
+## Reporting problems
 
-Beta 6 simplifies EFI diagnostic creation: choose the Windows partition from disk information, then create a new target-bound diagnostic kit on that drive’s EFI partition. Windows files do not have to be readable in macOS to create the kit. This addresses the reported “NTFS root identity changed” discovery failure without requiring a Windows reinstall.
-
-The custom Windows boot menu is now optional during installation. It is recommended for multiple Windows installations; a single installation can use the standard Microsoft boot path directly through OpenCore or the Mac’s Option/Alt picker. Choosing the standard path does not change the default startup disk. If other Windows installations already exist, the shared Windows entry will start the new installation; Rebuild Boot Menu can restore selection between them. Existing menu files are retained.
-
-Advanced → Manage EFI Diagnostic Kits lists saved folders, their recorded GoAwayBCA versions and targets, and lets you choose which kits and logs to delete. Unselected kits are kept. Every new kit still gets its own Test-### folder. Unknown versions are labelled as unknown.
-
-The general experimental EFI patch is no longer offered or applied to new supported Windows installations. Existing installations and helper files are not silently changed. Diagnostic tests continue to bypass a recognised old helper and also work with the standard boot path, without requiring a custom menu.
-
-This is not a confirmed solution to the community MacBook5,1 boot failure. Please report what happened with each route and include the new diagnostic logs. Windows 7 and Windows 8 remain unsupported.
+Changes in this beta may affect features that worked in earlier versions. Please report bugs on the GoAwayBCA issue tracker with your Mac model, Windows version, app version, steps and saved log. If an earlier build worked, include its version. [Report an issue](https://github.com/jaegermeister-dev/GoAwayBCA/issues).
 
 ## Diagnostics and experimental tools
 
@@ -126,7 +120,7 @@ If installing a Windows version newer than that Mac's official Boot Camp maximum
 
 ## Limitations and future work
 
-Beta 6 does **not** add Leopard support or support for 64-bit Macs with 32-bit EFI. Further installation optimisations, camera fixes, sleep/resume repairs, dock Ethernet fixes and Linux/GRUB interaction testing remain intended future work. Plans are not release dates or guarantees.
+Leopard and Macs with 32-bit EFI remain unsupported. Further installation optimisations, camera fixes, sleep/resume repairs, dock Ethernet fixes and Linux/GRUB interaction testing remain intended future work. Plans are not release dates or guarantees.
 
 Linux coexistence has not been tested, whether Linux was installed before, between or after Windows. GRUB, OpenCore and the Mac's Option/Alt picker may present different entries or fail to boot an OS. Back up before changing boot configurations, try both pickers where available, and report the installation order and results. OpenShell can sometimes launch an existing EFI loader directly, but is not a guaranteed repair. GoAwayBCA's menu lists Windows only.
 
@@ -134,6 +128,6 @@ Linux coexistence has not been tested, whether Linux was installed before, betwe
 
 Use [GitHub Issues](https://github.com/jaegermeister-dev/GoAwayBCA/issues) for reports. Include the saved log, a diagnostic report and the information in [reporting a problem](docs/REPORTING.md). Review files for personal information before sharing them. Nothing is uploaded automatically.
 
-The release includes matching source and pinned build inputs. [BUILDING.md](BUILDING.md) explains exact app reproduction and the separate dependency source materials. The published app ZIP matches the documented Beta 6 source and build inputs.
+The release includes matching source and pinned build inputs. [BUILDING.md](BUILDING.md) explains exact app reproduction and the separate dependency source materials. The matching-source archive contains the build recipe, pinned inputs and the file manifest for this version.
 
 GoAwayBCA's own code is licensed under **GPLv3**. Third-party components retain their original licences and notices; see [THIRD-PARTY.md](THIRD-PARTY.md). The app is provided without warranty. Windows, macOS and other product names belong to their respective owners; this project is not affiliated with Apple or Microsoft.

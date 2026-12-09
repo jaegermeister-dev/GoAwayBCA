@@ -643,9 +643,9 @@ class Installer:
         import windows7_extras
         import win7_accepted_efi
         require(self.prepared_profile is not None,
-                'The accepted private fixes require the audited Windows 7 SP1 image')
+                'This configuration requires the verified Windows 7 SP1 image')
         model = run(['/usr/sbin/sysctl', '-n', 'hw.model']).decode().strip()
-        require(model == 'MacBookPro11,5', 'This private accepted-graphics profile is 11,5 only')
+        require(model == 'MacBookPro11,5', 'This Windows 7 graphics configuration requires MacBookPro11,5')
         copy_drivers = self.choose('Copy the community Windows 7 driver installer to the Windows partition root? '
                 'Run it yourself after normal Windows setup finishes.',
                 ['Copy the driver installer', 'Skip the driver installer']) == 0
@@ -856,7 +856,7 @@ class Installer:
         require(not base.is_symlink(), 'Work directory cannot be a symlink.')
         self.session = Path(tempfile.mkdtemp(prefix='session-', dir=str(base)))
         os.chmod(self.session, 0o700)
-        self.note('Windows 7 is not supported in GoAwayBCA Beta 1; support is being developed for a future update.')
+        self.note('Preparing Windows 7 installation.')
         self.note('Session and EFI backup: ' + str(self.session))
         self.note('No driver downloads, activation changes, partition resizing or default-boot changes.')
         media = self.mount_iso(iso)

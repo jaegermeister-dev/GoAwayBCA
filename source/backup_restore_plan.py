@@ -7,7 +7,7 @@ import copy
 
 import backup_metadata
 from installation_records import can_uninstall
-from product_scope import INSTALL_FAMILIES
+from product_scope import BACKUP_FAMILIES
 
 
 def require(value, message):
@@ -43,7 +43,7 @@ def plan(metadata, geometry, destination, source_marker, verified_windows):
             (verified_windows.get('family'),verified_windows.get('architecture')) ==
             (family,metadata['windows']['architecture']),
             'The restored Windows version and architecture must be verified from its filesystem image.')
-    require(family in INSTALL_FAMILIES, 'GoAwayBCA restores Windows 8.1, 10 and 11 backups only. '
+    require(family in BACKUP_FAMILIES, 'GoAwayBCA restores Windows 8.1, 10 and 11 backups only. '
             +family+' restoration is not enabled. No destination was changed.')
     require(family != 'Windows 11' or verified_windows['architecture']==9,
             'This Windows 11 architecture is not supported.')

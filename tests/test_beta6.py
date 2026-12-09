@@ -9,7 +9,7 @@ import test_multiboot_workflow as workflow
 import boot_diagnostics as bd
 import installation_policy as policy
 import menu_lifecycle as m
-from product_scope import require_family
+from product_scope import require_family, require_backup_family
 from install_windows7 import Refusal
 
 D,E,W=[str(uuid.uuid5(uuid.NAMESPACE_URL,'beta6-fixture-'+x)) for x in ('disk','esp','windows')]
@@ -70,7 +70,8 @@ class Beta6(unittest.TestCase):
     with self.assertRaises(ValueError):policy.validate_efi_choice(model,family,True)
   p=policy.efi_policy('MacBookPro11,5','Windows 7');self.assertTrue(p['mandatory']);self.assertTrue(p['default_enabled'])
   for family in ('Windows 7','Windows 8'):
-   with self.assertRaises(ValueError):require_family(family)
+   require_family(family)
+   with self.assertRaises(ValueError):require_backup_family(family)
  def kit(self,root,name='Test-001',version='0.5.0-beta.5',esp=E):
   p=root/kits.PREFIX/name;p.mkdir(parents=True)
   config=binding.configuration(str(uuid.uuid4()),D,esp,W,512,'11'*32,'22'*32,'MacBook5,1',folder_name=name)

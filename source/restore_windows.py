@@ -89,10 +89,10 @@ class WindowsRestore(InstallationManager):
         self.begin()
         path=self.interaction.request('backup_open_file','Choose the Windows partition backup to restore.')
         require(type(path) is str and path.startswith('/'),'Choose an absolute Windows backup filename.')
-        from product_scope import require_family
+        from product_scope import require_backup_family
         with open_backup(self.interaction.user_uid,path) as source:
             preview=backup_archive.ImageReader(source).metadata
-            require_family(preview['windows']['family'])
+            require_backup_family(preview['windows']['family'])
             prepared=preparation.materialize(source,self.session,self.note)
         inspected=preparation.inspect_windows(prepared,self.ntfscat)
         windows=inspected['windows']

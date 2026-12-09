@@ -7,7 +7,7 @@ import unittest
 from bcd import personalise
 from chooser_config import decode
 from efi_transaction import EFITransaction
-from install_windows7 import tree_manifest
+from install_windows7 import ROOT, tree_manifest
 import menu_lifecycle as m
 
 D='aaaaaaaa-1111-4111-8111-111111111111'
@@ -21,7 +21,7 @@ def entry(index):
         requires_ntfs=True,hash_locked=False,loader_sha256='a'*64)
 
 def store(index):
-    template=(Path(__file__).parent/('BCD.template','BCD81.template','BCD10.template')[index]).read_bytes()
+    template=(ROOT/('BCD.template','BCD81.template','BCD10.template')[index]).read_bytes()
     return personalise(template,m.sha(template),D,E,PARTS[index])
 
 def rows(indices):
@@ -69,7 +69,7 @@ class LifecycleTests(unittest.TestCase):
         files=self.populated()
         # A later clean store for the same identity must supersede the snapshot.
         # Use a distinct valid template but personalise it for the active Win7.
-        template=(Path(__file__).parent/'BCD10.template').read_bytes()
+        template=(ROOT/'BCD10.template').read_bytes()
         newer=personalise(template,m.sha(template),D,E,PARTS[0])
         files[m.CANON]=newer;files[m.CANON+'.LOG1']=b'Windows log'
         updated=apply(files,plan(files,[0,1,2],remove=2))

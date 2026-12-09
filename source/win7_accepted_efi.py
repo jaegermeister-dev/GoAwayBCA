@@ -70,7 +70,7 @@ def stage_for_target(session,efi_root,helper,marker,model,family,gpt,win,esp):
 
 def stage(session,efi_root,helper,marker,model,family):
     session=Path(session);root=Path(efi_root)
-    require(model=='MacBookPro11,5' and family=='Windows 7','This accepted helper is private 11,5 Windows 7 only')
+    require(model=='MacBookPro11,5' and family=='Windows 7','This graphics helper requires Windows 7 on MacBookPro11,5')
     require(session.is_absolute() and session.resolve()==session and session.is_dir() and not session.is_symlink(),
             'Invalid private staging session')
     require(root.is_absolute() and root.resolve()==root and root.parent==session

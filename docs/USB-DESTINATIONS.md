@@ -12,4 +12,4 @@ The app checks actual drive identity and logical sectors through its connection.
 
 Each drive’s Windows menu contains entries for that physical drive only. Rebuild Boot Menu displays each drive’s current saved entry names before selection and compares the selected menu with a fresh scan. Saved entries are not proof that Windows still exists. The app refreshes additions/removals found outside GoAwayBCA whenever it updates a menu; it does not monitor changes continuously.
 
-Windows 7 and Windows 8 are not yet supported; support is being actively developed for a future update.
+Windows 7 and Windows 8 use the internal-drive installation path.

@@ -8,9 +8,9 @@ When SIP is disabled, or the macOS version predates SIP, the app can attempt its
 
 - **Disable SIP instructions:** shows how to temporarily disable SIP in Recovery. This reduces system protection; read the guidance and reenable SIP afterwards.
 - **Keep SIP enabled:** continues to manual disk-layout questions and confirmations. Answer them accurately; the app has not inspected MBR contents in this mode.
-- **Continue as is / SIP is disabled:** attempts the same automatic read-only check using current permissions. This is useful when SIP is already disabled but detection was inconclusive. It does not declare SIP disabled, bypass a failed check or accept an incompatible layout.
+- **Try automatic disk check** reads the disk layout with the current permissions. If macOS denies the whole-disk read, choose **Open questionnaire** to confirm the layout yourself in the same session, or **Quit** if you are unsure.
 
-If the automatic check cannot read a disk, save the exact error. If it detects hybrid MBR or an MBR-based Windows installation, do not proceed. Back up and restore a pure GPT/EFI layout using an appropriate method first; this app does not convert layouts.
+For other read or verification errors, save the exact error. If it detects hybrid MBR or an MBR-based Windows installation, do not proceed. Back up and restore a pure GPT/EFI layout using an appropriate method first; this app does not convert layouts.
 
 ## No eligible destination
 

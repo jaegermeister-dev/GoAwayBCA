@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.7.0-beta.7
+
+Beta 7 adds support for installing Windows 7 SP1 x64 and Windows 8.0 on internal GPT partitions. Windows 8.0 on NVMe can use the optional storage driver. The release includes the matching source and pinned build inputs.
+
+- Saved Files now offers **Select All** and **Unselect All**.
+- At startup, choose **Try automatic disk check**. If Mojave denies the disk read, continue with the questionnaire in the same session.
+
+### Windows 7 driver installation on MacBookPro11,4 and 11,5
+
+Start `C:\BackToSevenSupport\BackToSeven Drivers Installer.exe` manually once. Reboot when the wizard asks and sign back in to the same Windows account each time. The number of stages depends on the drive’s **logical sector size**.
+
+| Drive | Installer stages in order | Prompted reboots | Automatic UAC prompts after sign-in |
+| --- | --- | ---: | ---: |
+| 512-byte logical sectors | Prepare, install drivers, finish | 2 | 2 |
+| 4096-byte logical sectors (4Kn) | Prepare, configure services, install drivers, finish | 3 | 3 |
+
+After each prompted reboot, allow around 30–60 seconds for UAC to appear. If two minutes pass, check whether a UAC prompt or wizard is already open. If neither is open:
+
+1. Enter `%TEMP%` in Explorer. Open the **Setup Log** from the run immediately before that reboot. Find **Results and rollback records** and open the exact session folder shown there. Both `Windows7-Resume.exe` and `Continue-Driver-Setup.exe` are in that folder, normally `C:\ProgramData\Windows7-Driver-Setup-{GUID}\`.
+2. In that folder, type `cmd` into Explorer’s address bar and press Enter. Run `.\Windows7-Resume.exe --continue "%CD%"`.
+3. Approve UAC and continue the wizard. This starts **Continue-Driver-Setup.exe** with the correct session argument.
+
+### Fn keys and keyboard backlight on MacBookPro11,4 and 11,5
+
+Fresh Windows 7 installations completed on both models. Fn keys and keyboard illumination worked on the 11,4. On the 11,5, Fn keys appeared unresponsive after a subsequent reboot. Opening Boot Camp Control Panel did not restore them. The cause and whether the keys would have responded after a delay are unconfirmed.
+
+If the Fn keys or keyboard illumination seem unresponsive on **either model**:
+
+1. Sign in normally. Open **Task Manager → Processes** and look for `Bootcamp.exe`, the tray utility that handles these controls. Its usual location is `C:\Program Files\Boot Camp\Bootcamp.exe`. Boot Camp Control Panel opens a separate program, `C:\Windows\System32\AppleControlPanel.exe`.
+2. If the tray utility is missing from Task Manager, open Command Prompt and run `reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" /v Apple_KbdMgr` to see its registered startup path. If it points to the installed Boot Camp utility, copy that path into **Win+R**, start it as your normal user, and retry the keys.
+3. If the entry or executable is missing, or the utility is running and the keys still do not respond, include that observation and the driver session’s `component-results.xml` in a bug report. The manual start is a troubleshooting step and has not been verified as a fix for the reported 11,5 behavior.
+
+### Other Windows 7 limitations
+
+- Windows Update has not been tested with this build. Use caution on all systems, especially drives with 4096-byte logical sectors (4Kn).
+- On the 11,4 and 11,5, the built-in camera and Thunderbolt dock Ethernet are unsupported. Bluetooth discovered devices in testing. Pairing is unverified.
+- Sleep can leave the machine apparently locked up. Windows can resume while input, SD, or dock hardware remains unresponsive until restart.
+
+Implementation changes can cause regressions. Please report any bugs with the Mac model, Windows and GoAwayBCA versions, steps to reproduce, and relevant logs. If a previous build worked, include its version. [GoAwayBCA issue tracker](https://github.com/jaegermeister-dev/GoAwayBCA/issues)
+
 ## 0.6.0-beta.6 — 24 November 2026
 
 Beta 6 simplifies EFI diagnostic creation: choose the Windows partition from disk information, then create a new target-bound diagnostic kit on that drive’s EFI partition. Windows files do not have to be readable in macOS to create the kit. This addresses the reported “NTFS root identity changed” discovery failure without requiring a Windows reinstall.

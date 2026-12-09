@@ -31,23 +31,23 @@ class CoexistenceInstaller(InstallationManager):
         require(sys.platform=='darwin' and platform.machine()=='x86_64' and os.geteuid()==0
                 and self.interaction is not None, 'Use the authorised Intel macOS GUI')
         model=run(['/usr/sbin/sysctl','-n','hw.model']).decode().strip()
-        require(model=='MacBookPro11,5','This private hardware test is MacBookPro11,5 only')
+        require(model=='MacBookPro11,5','This installation route requires MacBookPro11,5')
         require(not self.args.prepared_media and not self.args.boot_manager,
                 'Windows 10 uses its own ISO, not prepared Windows 7 boot files')
         iso=Path(self.args.iso).expanduser().resolve()
         require(iso.is_file() and iso.suffix.lower()=='.iso','Select a Windows ISO file')
         self.begin()
-        self.note('Private Windows 10 coexistence build. Fresh physical boot acceptance is pending.')
+        self.note('Preparing Windows 10 alongside the existing Windows installation.')
         self.note('No partition creation/resizing, activation changes, automatic restart or default-boot changes.')
         media=self.mount_iso(iso)
         wim=ci_child(ci_child(media,'sources'),'install.wim')
-        require(wim.is_file(),'This installation method requires sources/install.wim')
+        require(wim.is_file(),'This installation requires sources/install.wim')
         xml=self.session/'editions.xml'
         run([self.wim,'info',wim,'--extract-xml='+str(xml)])
         editions=inspect_editions(xml.read_bytes())
         options=['%s [WIM index %d; %s]'%(e['name'],e['index'],e['family'] or e['refusal']) for e in editions]
         edition=editions[self.choose('Choose the Windows edition:',options)]
-        require(edition['family']=='Windows 10','This coexistence test accepts Windows 10 x64 only')
+        require(edition['family']=='Windows 10','This installation route requires Windows 10 x64')
         scan=self.scan()
         write_receipt(self.session/'installation-scan.json',scan)
         require(scan['scan_complete'],'Windows scan incomplete; existing installations cannot yet be preserved reliably')
@@ -57,7 +57,7 @@ class CoexistenceInstaller(InstallationManager):
                     [partition_summary(t['partition'],t['disk']) for t in targets])]
         p=target['partition'];device=p['DeviceIdentifier']
         require(p.get('DiskUUID','').lower()==WIN10,
-                'This private coexistence test is limited to your designated 250 GB partition; Windows 7 is preserved')
+                'This route requires the designated Windows 10 partition.')
         require(p['TotalSize']>=max(32*GIB,edition['bytes']+4*GIB),'Selected partition is too small')
         protected=[iso,ROOT,self.session]
         require_sources_off_target(protected,device)

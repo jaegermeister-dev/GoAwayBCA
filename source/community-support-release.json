@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "version": "r35-private-test",
-  "delivery": "bundled-private-test",
+  "version": "r35",
+  "delivery": "bundled",
   "asset": "private-support/Windows7-Driver-Support-r35.zip",
-  "bytes": 1965119,
-  "sha256": "0ea949de88eebf9080ee122aab4c26da8d2a6d8cbcafde4f48b673c9b26f66d2",
+  "bytes": 1966190,
+  "sha256": "090ee6f4b6d401f6ba4d659f3d296cfbd7eeab400c8956c52a2fa29153135d64",
   "files": {
     "BackToSeven Drivers Installer.exe": {
       "bytes": 2447538,
       "sha256": "d7633862c3dc64df4fdc7c0f52c0df07bf878c506e243734c4cb53f17c2343c5"
     },
     "READ-ME-FIRST.txt": {
-      "bytes": 250,
-      "sha256": "63d2117f4feab16e06502ae86a73690f9fdcbb1dd980da447bb4098aebe21a4c"
+      "bytes": 2612,
+      "sha256": "287ce5eca672f31e90caacc9b6006aa88b9606956e9c212688f37bae79f581b4"
     },
     "driver-recipe.json": {
       "bytes": 212330,

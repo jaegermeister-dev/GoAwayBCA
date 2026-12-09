@@ -3,7 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>build_id</key>
-	<string>beta-6</string>
+	<string>0.7.0-beta.7</string>
+	<key>fresh_unified_acceptance</key>
+	<false/>
 	<key>idempotent_unmount_revision</key>
 	<integer>1</integer>
 	<key>installation_enabled</key>
@@ -44,21 +46,21 @@
 				<key>BackToSeven.icns</key>
 				<string>a0d3d242b8c90cb6b3b319c2e0f3a03724064dd22e636172daacb8b71fd93915</string>
 				<key>CURRENT-SCOPE.txt</key>
-				<string>8d2de2dd0d61244c874b2f498b5b74640e291d62c02e3127fb3fc72b3089a0c4</string>
+				<string>68bcd5598fc5291a88764c49e21706e035a3ce1e43987b888807cf5473a34e4f</string>
 				<key>DEPENDENCIES.txt</key>
-				<string>e4284c8a7190dba7468a548431146698a7320bed5217f11611b7558b27739fef</string>
+				<string>02e48904ad7b6b9166a2785ef3dec211bad4536609d58144afca5e5fea6b5c99</string>
 				<key>DRIVER-GUIDANCE.txt</key>
-				<string>8bdf1a14d53c4b496b4a46da9cd7b6377cfa25cd2f9398237a05ff085a70a11c</string>
+				<string>446dbcaafc48c64cab3bfaf7667397e82c0e5b254b6fac0a614bbbc79bf4f607</string>
 				<key>GoAwayBCA.icns</key>
 				<string>6845bfcf0ae9b99d5eb2cb821c84dac967969056f3f207e91dfca1406b63a85f</string>
 				<key>HARDWARE-REPORT-GUIDE.txt</key>
 				<string>4610d84eefdc49d96289719994481e167d96162e7d49635bc5d0ab7e4d86c761</string>
 				<key>MACHINE-GUIDANCE.txt</key>
-				<string>211da560158775c8ea6a3be3d8238642d4e930b56c2c0edd72bada677972390d</string>
+				<string>32b8957ce82165fae1903abd34fc5fbf85a11672129c245b5cb7dbc32e9c69ab</string>
 				<key>MANUAL-EFI-CLEANUP.txt</key>
 				<string>10df83dd32992c417e75fe24326b924b75ff37e3f0f83694e1e017297c25f039</string>
 				<key>README.txt</key>
-				<string>6dd20e32d6ecb41321e24b046eb8d0c395c2428ea2cbdf089b083acc739f1e91</string>
+				<string>e10afe0c15251e6589e2cd33d7b229a336dd2b043dd85f0eea07a219b784ded8</string>
 				<key>SECURITY-CHIP-MODELS.txt</key>
 				<string>c493a72925abcb81db634ad6aff03e0ee2967da5f6c46aca5e189fcb96047bad</string>
 				<key>ThirdParty/Notices/7zip/7zip-License.txt</key>
@@ -183,10 +185,12 @@
 				<string>616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8</string>
 				<key>ThirdParty/publisher-extractors/xz.tar.xz</key>
 				<string>890966ec3f5d5cc151077879e157c0593500a522f413ac50ba26d22a9a145214</string>
+				<key>WINDOWS-7-DRIVERS.txt</key>
+				<string>4172d5017ea6012874e6f97773cea186820d52264de46df77cdea348ab9e694a</string>
 				<key>apple_driver_policy.py</key>
 				<string>ab63be0ab4147ced1eb5b36f951d6705605025ba0457f2ded9191fc45e5a8206</string>
 				<key>backtoseven_boot.py</key>
-				<string>76591a032e2735c8ee9dc3c525c0b9ac13ad286bffc3675d25ba0501b031672c</string>
+				<string>16c5a3dfea1d14163bb3c0a95e93882feb05f08789b1d2c5985fa0b27275dd8f</string>
 				<key>backtoseven_experimental_policy.py</key>
 				<string>68a0a9afe3f488f4918fddaa80461c42e0b6a0201d587045900445791ce3d17a</string>
 				<key>backtoseven_menu.py</key>
@@ -206,19 +210,19 @@
 				<key>backup_metadata.py</key>
 				<string>f2ba5ee09236304e0626370bd3de96ca4aff98817582eacfa92de0866d194913</string>
 				<key>backup_restore_boot.py</key>
-				<string>0b43a5cfce41fe56dd5efbb21dfe40e99ec796c5a4717733ba4383e703e0f85f</string>
+				<string>5d3404f05bca8b7c9204b01fd56bd34939b5bb5664e3bf5d6de70d53c671d689</string>
 				<key>backup_restore_filesystem.py</key>
 				<string>4e79aa41799445d467a2cffdbe809c0255287060212c79371685e5fe080d71a2</string>
 				<key>backup_restore_identity.py</key>
 				<string>dfef9603c608858edf191d3d93236642983c386850858f3ef4a7727dd76db567</string>
 				<key>backup_restore_plan.py</key>
-				<string>aa5c722dcca917787fbc99f0e9e1823b51b2f6e21c6fc356d561ecf564d3b1c2</string>
+				<string>3bc774e57603e6a8f8061e5104349cabc4429ba4ad83f0fee2a717a2d0c97c9a</string>
 				<key>backup_restore_preparation.py</key>
 				<string>515113af13830e28e3880f1940b5e4373c8d871aceacf509b0c416c17626946e</string>
 				<key>backup_restore_write.py</key>
 				<string>8af34ba5b5ca8ce7c52b5c8333d951acf2126cadc9166be157124077d615184f</string>
 				<key>backup_windows.py</key>
-				<string>cc8257f6d682bdbe5ad437ac05614aa824c1bbb8edee15e25160cd1849d94c16</string>
+				<string>778a459310660ced672bbf77ce12de14ac8d56e854a0f561a47be9c67d8bb249</string>
 				<key>bcd.py</key>
 				<string>f2a0eeda3960b081afaafbf84ae886b1ee982895bef9235f28fe154c220dbd37</string>
 				<key>bcd_isolation.py</key>
@@ -248,15 +252,15 @@
 				<key>coexistence_plan.py</key>
 				<string>df76b000c9bd13a2ca22604adb212b2c3625ac501ae428afac7087c1f11afffa</string>
 				<key>community-support-release.json</key>
-				<string>8fb5af8b90e1bbbecad932ae52d6ccff8b44ad779d8caecc3231d6f3f4f451bf</string>
+				<string>20962d9c1ed55b358ad3550c4c2e3d57fb5a2b52c696c097b9d016272178b257</string>
 				<key>community_download.py</key>
-				<string>cffaccbe226d1628c260ff5edb80be3aa5aff795b6dec6b3f3fd3e2f736a9b46</string>
+				<string>10b7d4c387a92c4a675429e262f933d76d8759dace05ca3eb25eed1aab2ce828</string>
 				<key>community_driver_pack.py</key>
-				<string>3d19a904becfb5d5ea6f3c431890de3b9969ee748061fceb421b36a7aa221d52</string>
+				<string>6aa570b82081dc68f6b19e1b168c6aaec28f6012839b1cd0b0ced8f631fd85ed</string>
 				<key>community_payload.py</key>
-				<string>bcf16d013b5743a9ca28ef1fbca84c0ef35bfbc0376cf13569c2ccfd427ffcc0</string>
+				<string>a7d036842dd0fa069d0fe3f02f35a030a818ab48ad1508dedd10631abd4dad42</string>
 				<key>completion_guidance.py</key>
-				<string>c6306d4e8ef2e9561ef4d9536bbf2ac480f722b5d9b5e01c41d1ef3dc47bdce0</string>
+				<string>4589dc3a83c22213f440762abcc89812466d44cecca55037da21ead4270f184d</string>
 				<key>cpu_compatibility.py</key>
 				<string>dad2a45f74ecd5100be081fd29de093bda1c856937d14923fee64369c6369b30</string>
 				<key>deployment_lock.py</key>
@@ -348,19 +352,19 @@
 				<key>hardware_reports.py</key>
 				<string>0e8e2cbe7bb97aaeda0a2b44cbcfe3d7d9b8f4a39708a39157075fdb12ea46e1</string>
 				<key>install_backtoseven.py</key>
-				<string>8a1d42586867cb5ad70bb50b6884359595ab5a0ed205b6184cb5bab2295946b4</string>
+				<string>c3b97d03ebea39fa4bb857ecb3b920eeb6b254ad2ae7a49713ff6efbbcde32a5</string>
 				<key>install_coexistence.py</key>
-				<string>c493d861af2a1aefadac23a334e390cc58fa6916ab3c44b78d6a447bd0ccac52</string>
+				<string>a8a32652c86e2d3d7a3814e607d2e2973b2c6f6606d6b12a1084a79aea456611</string>
 				<key>install_multiboot.py</key>
-				<string>6bbbedb6fdc09102cb5759f2bc4cdd1be213e16d6b35aaea32dca260469c685c</string>
+				<string>d71e9b59cc13b3e8824523eb7bcd9d654d14ac64b819e93fc0b5c96dddf8ecd0</string>
 				<key>install_unified.py</key>
-				<string>2cb0ef11b024a9fc9502d9291caa01f808537c3fad7657f3a79884d4e9b049a6</string>
+				<string>2d779e2253aee3e0a84f982daaf7c78599716181613a04fe27d9886b7bc5f407</string>
 				<key>install_windows7.py</key>
-				<string>ede0069f8ab3e90d173121a449818c0d292cb7bea5935d22558d86c806e66f88</string>
+				<string>a4f13596a95c9b6f22ed4e178d9fdd04cfc071f8bde62468a794d15b03a93579</string>
 				<key>installation_destination.py</key>
 				<string>8d451f88825b8226cbdf5824b9e779c08ba5d7fc8e82d2c1a8d17d994cdf752b</string>
 				<key>installation_policy.py</key>
-				<string>d42df8881f1b2c2af91e67a0cc1c7d68419e4f6d355888d865d7baf414ba129a</string>
+				<string>57f711e05d625370dd4b7c120ba63bd6f59a43b93cf7662261ebf9b1ffca8279</string>
 				<key>installation_records.py</key>
 				<string>39a196dc6c5538969681e4c8fd5426aedaeed7b37fc04149c793736114ee23af</string>
 				<key>keyboard_policy.py</key>
@@ -2129,12 +2133,16 @@
 				<string>907746bc7227bab0a101970e9d8d69fed0ca6e2ba25a3bab87a73b43cff0d6c4</string>
 				<key>private-nvme/goawaybca-nvme.inf</key>
 				<string>70dcd3fcf765bf878fe57d1f76de8f691931a030924ff1a755a6bb433f2aef52</string>
+				<key>private-nvme/stornvme.sys</key>
+				<string>1c60fd5f69c10d81a9f400ff5fc4e04496fdc873de496281a7384d964309098d</string>
 				<key>private-support/Windows7-Driver-Support-r33.zip</key>
-				<string>4d1cd632ddb8f9db8fbc1f636a115ac259a135bf549ac3653167822323b709a9</string>
+				<string>e513c30375a5c74d897a433d064b2f0e846ee76f1f8c3280cce3e6db47e8ac12</string>
 				<key>private-support/Windows7-Driver-Support-r35.zip</key>
-				<string>0ea949de88eebf9080ee122aab4c26da8d2a6d8cbcafde4f48b673c9b26f66d2</string>
+				<string>090ee6f4b6d401f6ba4d659f3d296cfbd7eeab400c8956c52a2fa29153135d64</string>
+				<key>private-win7-delta/win7-compatibility.delta.wim</key>
+				<string>01cbfe543c9dc302e069ba7ac8a708792f772ba89977ea8d80993039a3f8e2a5</string>
 				<key>product_scope.py</key>
-				<string>bcae99a894da5918804fce8549fe55f25011a708a60d73c5b63ac9de54d93736</string>
+				<string>d81eb8a7b41ecb3dfc019f9bf176ec12876841ea4be4b70b5d1c8814dfc04887</string>
 				<key>publisher-helpers.json</key>
 				<string>3ff1440aaf16efbc28439ce200b287ee621e0cd882d334a00fb1faf1f7131d4d</string>
 				<key>publisher-tools/macos-10.15/7zz</key>
@@ -2160,7 +2168,7 @@
 				<key>reset_menu.py</key>
 				<string>17dd568bd9beac8973a819161db45b9304ffe7e9f77634b21bfd133af20766bc</string>
 				<key>restore_windows.py</key>
-				<string>a8bc047cafeaa243b0f5ac3133c12d01ae995ba030e2b822c5fb3d73a6fa0d95</string>
+				<string>2100e6d6af342a68b217944ef3cf949bc9dbde2916500674011fcd6096a1fb15</string>
 				<key>runtime_profiles.py</key>
 				<string>162a7cf5b77ab7e9586afa6735ff22e4a946a7457a4704a1e6959a19217a013e</string>
 				<key>saved_file_io.py</key>
@@ -2172,7 +2180,7 @@
 				<key>standard_boot.py</key>
 				<string>74e8f1a441a5b03e3b2264dc4b442519ea22cd762c22819efd7787496bb2febc</string>
 				<key>startup_storage.py</key>
-				<string>38ec2647ac7db0011297ccd1a26db19b52c811cea91c8f415d9fd65efd5c261e</string>
+				<string>706f34ee1ab6d295f0e2cb6832630d50e509a9941af1fc52ab46ff37f260f59a</string>
 				<key>storage_cleanup.py</key>
 				<string>76b87c4a1f0c948dfa3c75d3ef54d2287cd9732b5e5c598d5efab0165dd16143</string>
 				<key>store_configuration.py</key>
@@ -2232,9 +2240,9 @@
 				<key>user_driver_store.py</key>
 				<string>f356b36117cbe030660b1efb4b2233222d70323126d4d76b24804fe99110c443</string>
 				<key>win7_accepted_efi.py</key>
-				<string>daf1f1bb519c283ef4397cd2c64584a921049f2b9125106a0735a87347d790b7</string>
+				<string>7ced46204992636295b160963f99efa5fe663d88b5fdf42c7dcafaa57dabcc95</string>
 				<key>win7_iso_source.py</key>
-				<string>3b450531f4f77562b3bb0e42868a657dd678d128a9839c55433dcbf614998381</string>
+				<string>315042b20bc8027bba4647f1dbec5fab22ed6b7b72dc164dcde0008c65aadaf1</string>
 				<key>win7_sector.py</key>
 				<string>ddf01751ffe8efaaa4726a9bd9f9c2586525638b7649239bc37dd7531976c8d3</string>
 				<key>win8_nvme.py</key>
@@ -2297,21 +2305,21 @@
 				<key>BackToSeven.icns</key>
 				<string>a0d3d242b8c90cb6b3b319c2e0f3a03724064dd22e636172daacb8b71fd93915</string>
 				<key>CURRENT-SCOPE.txt</key>
-				<string>8d2de2dd0d61244c874b2f498b5b74640e291d62c02e3127fb3fc72b3089a0c4</string>
+				<string>68bcd5598fc5291a88764c49e21706e035a3ce1e43987b888807cf5473a34e4f</string>
 				<key>DEPENDENCIES.txt</key>
-				<string>e4284c8a7190dba7468a548431146698a7320bed5217f11611b7558b27739fef</string>
+				<string>02e48904ad7b6b9166a2785ef3dec211bad4536609d58144afca5e5fea6b5c99</string>
 				<key>DRIVER-GUIDANCE.txt</key>
-				<string>8bdf1a14d53c4b496b4a46da9cd7b6377cfa25cd2f9398237a05ff085a70a11c</string>
+				<string>446dbcaafc48c64cab3bfaf7667397e82c0e5b254b6fac0a614bbbc79bf4f607</string>
 				<key>GoAwayBCA.icns</key>
 				<string>6845bfcf0ae9b99d5eb2cb821c84dac967969056f3f207e91dfca1406b63a85f</string>
 				<key>HARDWARE-REPORT-GUIDE.txt</key>
 				<string>4610d84eefdc49d96289719994481e167d96162e7d49635bc5d0ab7e4d86c761</string>
 				<key>MACHINE-GUIDANCE.txt</key>
-				<string>211da560158775c8ea6a3be3d8238642d4e930b56c2c0edd72bada677972390d</string>
+				<string>32b8957ce82165fae1903abd34fc5fbf85a11672129c245b5cb7dbc32e9c69ab</string>
 				<key>MANUAL-EFI-CLEANUP.txt</key>
 				<string>10df83dd32992c417e75fe24326b924b75ff37e3f0f83694e1e017297c25f039</string>
 				<key>README.txt</key>
-				<string>6dd20e32d6ecb41321e24b046eb8d0c395c2428ea2cbdf089b083acc739f1e91</string>
+				<string>e10afe0c15251e6589e2cd33d7b229a336dd2b043dd85f0eea07a219b784ded8</string>
 				<key>SECURITY-CHIP-MODELS.txt</key>
 				<string>c493a72925abcb81db634ad6aff03e0ee2967da5f6c46aca5e189fcb96047bad</string>
 				<key>ThirdParty/Notices/7zip/7zip-License.txt</key>
@@ -2436,10 +2444,12 @@
 				<string>616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8</string>
 				<key>ThirdParty/publisher-extractors/xz.tar.xz</key>
 				<string>890966ec3f5d5cc151077879e157c0593500a522f413ac50ba26d22a9a145214</string>
+				<key>WINDOWS-7-DRIVERS.txt</key>
+				<string>4172d5017ea6012874e6f97773cea186820d52264de46df77cdea348ab9e694a</string>
 				<key>apple_driver_policy.py</key>
 				<string>ab63be0ab4147ced1eb5b36f951d6705605025ba0457f2ded9191fc45e5a8206</string>
 				<key>backtoseven_boot.py</key>
-				<string>76591a032e2735c8ee9dc3c525c0b9ac13ad286bffc3675d25ba0501b031672c</string>
+				<string>16c5a3dfea1d14163bb3c0a95e93882feb05f08789b1d2c5985fa0b27275dd8f</string>
 				<key>backtoseven_experimental_policy.py</key>
 				<string>68a0a9afe3f488f4918fddaa80461c42e0b6a0201d587045900445791ce3d17a</string>
 				<key>backtoseven_menu.py</key>
@@ -2459,19 +2469,19 @@
 				<key>backup_metadata.py</key>
 				<string>f2ba5ee09236304e0626370bd3de96ca4aff98817582eacfa92de0866d194913</string>
 				<key>backup_restore_boot.py</key>
-				<string>0b43a5cfce41fe56dd5efbb21dfe40e99ec796c5a4717733ba4383e703e0f85f</string>
+				<string>5d3404f05bca8b7c9204b01fd56bd34939b5bb5664e3bf5d6de70d53c671d689</string>
 				<key>backup_restore_filesystem.py</key>
 				<string>4e79aa41799445d467a2cffdbe809c0255287060212c79371685e5fe080d71a2</string>
 				<key>backup_restore_identity.py</key>
 				<string>dfef9603c608858edf191d3d93236642983c386850858f3ef4a7727dd76db567</string>
 				<key>backup_restore_plan.py</key>
-				<string>aa5c722dcca917787fbc99f0e9e1823b51b2f6e21c6fc356d561ecf564d3b1c2</string>
+				<string>3bc774e57603e6a8f8061e5104349cabc4429ba4ad83f0fee2a717a2d0c97c9a</string>
 				<key>backup_restore_preparation.py</key>
 				<string>515113af13830e28e3880f1940b5e4373c8d871aceacf509b0c416c17626946e</string>
 				<key>backup_restore_write.py</key>
 				<string>8af34ba5b5ca8ce7c52b5c8333d951acf2126cadc9166be157124077d615184f</string>
 				<key>backup_windows.py</key>
-				<string>cc8257f6d682bdbe5ad437ac05614aa824c1bbb8edee15e25160cd1849d94c16</string>
+				<string>778a459310660ced672bbf77ce12de14ac8d56e854a0f561a47be9c67d8bb249</string>
 				<key>bcd.py</key>
 				<string>f2a0eeda3960b081afaafbf84ae886b1ee982895bef9235f28fe154c220dbd37</string>
 				<key>bcd_isolation.py</key>
@@ -2501,15 +2511,15 @@
 				<key>coexistence_plan.py</key>
 				<string>df76b000c9bd13a2ca22604adb212b2c3625ac501ae428afac7087c1f11afffa</string>
 				<key>community-support-release.json</key>
-				<string>8fb5af8b90e1bbbecad932ae52d6ccff8b44ad779d8caecc3231d6f3f4f451bf</string>
+				<string>20962d9c1ed55b358ad3550c4c2e3d57fb5a2b52c696c097b9d016272178b257</string>
 				<key>community_download.py</key>
-				<string>cffaccbe226d1628c260ff5edb80be3aa5aff795b6dec6b3f3fd3e2f736a9b46</string>
+				<string>10b7d4c387a92c4a675429e262f933d76d8759dace05ca3eb25eed1aab2ce828</string>
 				<key>community_driver_pack.py</key>
-				<string>3d19a904becfb5d5ea6f3c431890de3b9969ee748061fceb421b36a7aa221d52</string>
+				<string>6aa570b82081dc68f6b19e1b168c6aaec28f6012839b1cd0b0ced8f631fd85ed</string>
 				<key>community_payload.py</key>
-				<string>bcf16d013b5743a9ca28ef1fbca84c0ef35bfbc0376cf13569c2ccfd427ffcc0</string>
+				<string>a7d036842dd0fa069d0fe3f02f35a030a818ab48ad1508dedd10631abd4dad42</string>
 				<key>completion_guidance.py</key>
-				<string>c6306d4e8ef2e9561ef4d9536bbf2ac480f722b5d9b5e01c41d1ef3dc47bdce0</string>
+				<string>4589dc3a83c22213f440762abcc89812466d44cecca55037da21ead4270f184d</string>
 				<key>cpu_compatibility.py</key>
 				<string>dad2a45f74ecd5100be081fd29de093bda1c856937d14923fee64369c6369b30</string>
 				<key>deployment_lock.py</key>
@@ -2601,19 +2611,19 @@
 				<key>hardware_reports.py</key>
 				<string>0e8e2cbe7bb97aaeda0a2b44cbcfe3d7d9b8f4a39708a39157075fdb12ea46e1</string>
 				<key>install_backtoseven.py</key>
-				<string>8a1d42586867cb5ad70bb50b6884359595ab5a0ed205b6184cb5bab2295946b4</string>
+				<string>c3b97d03ebea39fa4bb857ecb3b920eeb6b254ad2ae7a49713ff6efbbcde32a5</string>
 				<key>install_coexistence.py</key>
-				<string>c493d861af2a1aefadac23a334e390cc58fa6916ab3c44b78d6a447bd0ccac52</string>
+				<string>a8a32652c86e2d3d7a3814e607d2e2973b2c6f6606d6b12a1084a79aea456611</string>
 				<key>install_multiboot.py</key>
-				<string>6bbbedb6fdc09102cb5759f2bc4cdd1be213e16d6b35aaea32dca260469c685c</string>
+				<string>d71e9b59cc13b3e8824523eb7bcd9d654d14ac64b819e93fc0b5c96dddf8ecd0</string>
 				<key>install_unified.py</key>
-				<string>2cb0ef11b024a9fc9502d9291caa01f808537c3fad7657f3a79884d4e9b049a6</string>
+				<string>2d779e2253aee3e0a84f982daaf7c78599716181613a04fe27d9886b7bc5f407</string>
 				<key>install_windows7.py</key>
-				<string>ede0069f8ab3e90d173121a449818c0d292cb7bea5935d22558d86c806e66f88</string>
+				<string>a4f13596a95c9b6f22ed4e178d9fdd04cfc071f8bde62468a794d15b03a93579</string>
 				<key>installation_destination.py</key>
 				<string>8d451f88825b8226cbdf5824b9e779c08ba5d7fc8e82d2c1a8d17d994cdf752b</string>
 				<key>installation_policy.py</key>
-				<string>d42df8881f1b2c2af91e67a0cc1c7d68419e4f6d355888d865d7baf414ba129a</string>
+				<string>57f711e05d625370dd4b7c120ba63bd6f59a43b93cf7662261ebf9b1ffca8279</string>
 				<key>installation_records.py</key>
 				<string>39a196dc6c5538969681e4c8fd5426aedaeed7b37fc04149c793736114ee23af</string>
 				<key>keyboard_policy.py</key>
@@ -6770,12 +6780,16 @@
 				<string>907746bc7227bab0a101970e9d8d69fed0ca6e2ba25a3bab87a73b43cff0d6c4</string>
 				<key>private-nvme/goawaybca-nvme.inf</key>
 				<string>70dcd3fcf765bf878fe57d1f76de8f691931a030924ff1a755a6bb433f2aef52</string>
+				<key>private-nvme/stornvme.sys</key>
+				<string>1c60fd5f69c10d81a9f400ff5fc4e04496fdc873de496281a7384d964309098d</string>
 				<key>private-support/Windows7-Driver-Support-r33.zip</key>
-				<string>4d1cd632ddb8f9db8fbc1f636a115ac259a135bf549ac3653167822323b709a9</string>
+				<string>e513c30375a5c74d897a433d064b2f0e846ee76f1f8c3280cce3e6db47e8ac12</string>
 				<key>private-support/Windows7-Driver-Support-r35.zip</key>
-				<string>0ea949de88eebf9080ee122aab4c26da8d2a6d8cbcafde4f48b673c9b26f66d2</string>
+				<string>090ee6f4b6d401f6ba4d659f3d296cfbd7eeab400c8956c52a2fa29153135d64</string>
+				<key>private-win7-delta/win7-compatibility.delta.wim</key>
+				<string>01cbfe543c9dc302e069ba7ac8a708792f772ba89977ea8d80993039a3f8e2a5</string>
 				<key>product_scope.py</key>
-				<string>bcae99a894da5918804fce8549fe55f25011a708a60d73c5b63ac9de54d93736</string>
+				<string>d81eb8a7b41ecb3dfc019f9bf176ec12876841ea4be4b70b5d1c8814dfc04887</string>
 				<key>publisher-helpers.json</key>
 				<string>3ff1440aaf16efbc28439ce200b287ee621e0cd882d334a00fb1faf1f7131d4d</string>
 				<key>publisher-tools/macos-10.15/7zz</key>
@@ -6801,7 +6815,7 @@
 				<key>reset_menu.py</key>
 				<string>17dd568bd9beac8973a819161db45b9304ffe7e9f77634b21bfd133af20766bc</string>
 				<key>restore_windows.py</key>
-				<string>a8bc047cafeaa243b0f5ac3133c12d01ae995ba030e2b822c5fb3d73a6fa0d95</string>
+				<string>2100e6d6af342a68b217944ef3cf949bc9dbde2916500674011fcd6096a1fb15</string>
 				<key>runtime_profiles.py</key>
 				<string>162a7cf5b77ab7e9586afa6735ff22e4a946a7457a4704a1e6959a19217a013e</string>
 				<key>saved_file_io.py</key>
@@ -6813,7 +6827,7 @@
 				<key>standard_boot.py</key>
 				<string>74e8f1a441a5b03e3b2264dc4b442519ea22cd762c22819efd7787496bb2febc</string>
 				<key>startup_storage.py</key>
-				<string>38ec2647ac7db0011297ccd1a26db19b52c811cea91c8f415d9fd65efd5c261e</string>
+				<string>706f34ee1ab6d295f0e2cb6832630d50e509a9941af1fc52ab46ff37f260f59a</string>
 				<key>storage_cleanup.py</key>
 				<string>76b87c4a1f0c948dfa3c75d3ef54d2287cd9732b5e5c598d5efab0165dd16143</string>
 				<key>store_configuration.py</key>
@@ -6873,9 +6887,9 @@
 				<key>user_driver_store.py</key>
 				<string>f356b36117cbe030660b1efb4b2233222d70323126d4d76b24804fe99110c443</string>
 				<key>win7_accepted_efi.py</key>
-				<string>daf1f1bb519c283ef4397cd2c64584a921049f2b9125106a0735a87347d790b7</string>
+				<string>7ced46204992636295b160963f99efa5fe663d88b5fdf42c7dcafaa57dabcc95</string>
 				<key>win7_iso_source.py</key>
-				<string>3b450531f4f77562b3bb0e42868a657dd678d128a9839c55433dcbf614998381</string>
+				<string>315042b20bc8027bba4647f1dbec5fab22ed6b7b72dc164dcde0008c65aadaf1</string>
 				<key>win7_sector.py</key>
 				<string>ddf01751ffe8efaaa4726a9bd9f9c2586525638b7649239bc37dd7531976c8d3</string>
 				<key>win8_nvme.py</key>
@@ -6929,10 +6943,14 @@
 	<integer>1</integer>
 	<key>supported_windows</key>
 	<array>
+		<string>Windows 7</string>
+		<string>Windows 8</string>
 		<string>Windows 8.1</string>
 		<string>Windows 10</string>
 		<string>Windows 11</string>
 	</array>
+	<key>testing_product_key_prompt</key>
+	<false/>
 	<key>win7_accepted_extras</key>
 	<true/>
 	<key>workflow</key>

@@ -57,13 +57,13 @@ def provenance_payload(overlay, plan):
 
 
 def prepare(image, plan, session, resources, wim, gpt, win, esp, note=lambda text: None):
-    from product_scope import require_family
+    from product_scope import require_backup_family
     from install_multiboot import stock_entry
     from install_windows7 import tree_manifest
     from installation_records import canonical
     from backup_windows import HISTORY_PATH
     import windows10_boot
-    require_family(plan['family'])
+    require_backup_family(plan['family'])
     # The separately planned IA32 boot path must supply its matching loader
     # staging; do not mislabel an x64 boot overlay as an x86 restore.
     require(plan['architecture']==9,'The selected restore requires the matching 32-bit EFI boot-file path.')

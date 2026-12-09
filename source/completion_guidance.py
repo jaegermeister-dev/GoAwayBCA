@@ -11,9 +11,9 @@ def message(family, title, community=False, drivers=False, custom_menu=True):
                  'graphics drivers are installed.')
     if community and drivers:
         text += ('\n\nAt the desktop, run C:\\BackToSevenSupport\\BackToSeven Drivers Installer.exe. '
-                 'Use Restart now when offered. The installer reopens after sign-in with a normal '
-                 'UAC prompt; do not start another copy manually. Cameras, sleep/resume repair '
-                 'and dock Ethernet remain deferred.')
+                 'Follow the two restart prompts. Sign in to the same account each time. '
+                 'Allow 30–60 seconds for the next UAC prompt, approve it and click Install. '
+                 'If nothing appears after two minutes, see READ-ME-FIRST.txt in the driver folder.')
     elif drivers:
         text += ('\n\nAt the desktop, open C:\\Apple-WindowsSupport and run Boot Camp Setup.exe '
                  'from its BootCamp folder. Restart when the driver installer asks.')

@@ -119,11 +119,15 @@ def inspect(ntfscat, listing=None, registry=None, get_info=raw_info,
     physical={name for name,row in registry.items() if row['node'].get('Whole') is True}
     listed={r['DeviceIdentifier']:r for r in listing.get('AllDisksAndPartitions',[])}
     require(physical and physical<=set(listed),'Physical disk inventory is incomplete')
-    result=dict(schema=1,physical_writes=False,disks=[],blocked=[],errors=[])
+    result=dict(schema=1,physical_writes=False,disks=[],blocked=[],errors=[],layout_read_denied=[])
     for device in sorted(physical):
         try:
             disk=get_info(device);before=(disk.get('DeviceIdentifier'),media_size(disk))
-            mode=layout(device,disk.get('DeviceBlockSize'))
+            try:
+                mode=layout(device,disk.get('DeviceBlockSize'))
+            except PermissionError:
+                result['layout_read_denied'].append(device)
+                raise
             scheme=disk.get('Content')
             require(scheme!='GUID_partition_scheme' or mode in ('gpt','hybrid'),
                     'GPT metadata and the disk sector disagree: '+device)
@@ -206,32 +210,37 @@ class StartupCheck(Installer):
             action=self.interaction.request('sip_choice',
                 'SIP is enabled, partially enabled, or could not be conclusively identified. '
                 'macOS may deny the whole-disk read used by the automatic hybrid/MBR check. '
-                'Choose Keep SIP enabled to confirm the layout yourself, or Disable SIP instructions '
-                'to learn about temporarily disabling SIP. If SIP is already disabled, or you '
-                'want to try the automatic check without changing your settings, choose '
-                'Continue as is / SIP is disabled. That option attempts the same read-only '
-                'check and stops if the disk cannot be read or its layout is incompatible. '
-                'GoAwayBCA does not change SIP.',status=sip['status'])
+                'Choose Try automatic disk check to read the layout with your current permissions. '
+                'If macOS denies access, you can open the disk-layout questionnaire here. '
+                'Choose Keep SIP enabled to go straight to the questionnaire, or Disable SIP '
+                'instructions for guidance about temporarily disabling SIP.',status=sip['status'])
             if action=='guide':
                 raise ValueError(SIP_GUIDE)
             require(action in ('manual','automatic'),'Disk-layout check cancelled. No disk or boot files were changed.')
             write_receipt(self.session/'sip-choice.json',dict(choice=action,detected_status=sip['status'],sip_changed=False))
             if action=='manual':
-                from mac_compatibility import load
-                model=subprocess.check_output(['/usr/sbin/sysctl','-n','hw.model']).decode().strip()
-                modes=load()['models'].get(model,{}).get('boot_camp_installation_mode',{})
-                reply=self.interaction.request('layout_declaration',
-                    'Confirm your current disk layout.',model=model,boot_modes=modes)
-                require(isinstance(reply,dict) and reply.get('confirmed') is True,
-                        'Disk-layout confirmation cancelled. No disk or boot files were changed.')
-                write_receipt(self.session/'startup-layout-consent.json',dict(schema=1,
-                    automatic_layout_check=False,basis='user declaration',declaration=reply,sip=sip))
-                self.note('User confirmed no hybrid MBR or MBR Windows. The app has not inspected MBR '
-                          'contents in this mode. Administrator session ready.')
-                return
+                return self.confirm_layout(sip)
             self.note('Trying the automatic read-only disk-layout check with current permissions. SIP settings are unchanged.')
         self.note('Checking physical disks for hybrid MBR and MBR Windows installations (read-only).')
         result=inspect(self.ntfscat)
         write_receipt(self.session/'startup-disk-check.json',result)
+        denied=result.get('layout_read_denied',[])
+        if (self.interaction is not None and denied and not result['blocked']
+                and len(denied)==len(result['errors'])):
+            self.note('macOS denied the automatic layout check on '+', '.join(denied)+'. Offering the questionnaire.')
+            return self.confirm_layout(sip,denied)
         enforce(result)
         self.note('Disk compatibility check completed: no hybrid MBR or MBR Windows installation detected.')
+
+    def confirm_layout(self,sip,denied=()):
+        from mac_compatibility import load
+        model=subprocess.check_output(['/usr/sbin/sysctl','-n','hw.model']).decode().strip()
+        modes=load()['models'].get(model,{}).get('boot_camp_installation_mode',{})
+        reply=self.interaction.request('layout_declaration',
+            'Confirm your current disk layout.',model=model,boot_modes=modes,denied_disks=list(denied))
+        require(isinstance(reply,dict) and reply.get('confirmed') is True
+                and (not denied or reply.get('remembered') is False),
+                'Disk-layout confirmation cancelled. No disk or boot files were changed.')
+        write_receipt(self.session/'startup-layout-consent.json',dict(schema=1,
+            automatic_layout_check=False,basis='user declaration',declaration=reply,sip=sip))
+        self.note('User confirmed no hybrid MBR or MBR Windows. Administrator session ready.')

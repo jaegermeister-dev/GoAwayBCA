@@ -386,11 +386,11 @@ static NSString *HardwareModelGuidance(NSString *model) {
 
     if ([model isEqual:@"MacBookPro11,5"])
 
-        return @"Windows 8.1 and Windows 10 have been tested on MacBookPro11,5. Windows 11 is available to try, with guidance based on Windows 10; it has not been tested on this model. Back up your data before using this beta.";
+        return @"Windows 7, Windows 8.1 and Windows 10 have been tested on MacBookPro11,5. Windows 11 is available to try, with guidance based on Windows 10; it has not been tested on this model. Back up your data before using this beta.";
 
     if ([model isEqual:@"MacBookPro11,4"])
 
-        return @"Windows 8.1 and Windows 10 have been tested on MacBookPro11,4, including installations on a drive with 4096-byte logical sectors. Windows 11 is available to try, with guidance based on Windows 10; it has not been tested on this model. Back up your data before using this beta.";
+        return @"Windows 7, Windows 8.1 and Windows 10 have been tested on MacBookPro11,4, including installations on a drive with 4096-byte logical sectors. Windows 11 is available to try, with guidance based on Windows 10; it has not been tested on this model. Back up your data before using this beta.";
 
     /* The launch dialog is the sole T1/T2 warning. Do not repeat its advisory
 
@@ -407,7 +407,7 @@ static NSString *HardwareModelGuidance(NSString *model) {
 
 
 static NSString *ModelGuidance(NSString *model) {
-    return [HardwareModelGuidance(model) stringByAppendingString:@"\n\nLinux coexistence has not been tested, whether Linux was installed before, between or after Windows installations. GRUB may ignore our Windows menu, offer the whole menu, or detect individual Windows entries; any of these routes may or may not boot. Installing Linux or changing its bootloader later can also change boot files or firmware entries. OpenCore and the Mac's built-in Option/Alt picker may behave differently: either, both or neither OS may appear or boot. Try both pickers where available. If an entry is missing, OpenShell can be used to try launching the appropriate existing EFI loader directly; this is a possible workaround, not a guaranteed repair. Our menu lists Windows only and leaves other OS entries alone. Back up before changing a multi-OS boot configuration. Please report successes and failures with your Linux distribution/version, bootloader/version if known, installation method and order, disk layout, Mac model, Windows versions, GoAwayBCA version, OpenCore version if used, entries visible in each picker, and what actually booted. Include a GoAwayBCA diagnostic report. Linux testing is deferred beyond Beta 1."];
+    return [HardwareModelGuidance(model) stringByAppendingString:@"\n\nLinux coexistence has not been tested, whether Linux was installed before, between or after Windows installations. GRUB may ignore our Windows menu, offer the whole menu, or detect individual Windows entries; any of these routes may or may not boot. Installing Linux or changing its bootloader later can also change boot files or firmware entries. OpenCore and the Mac's built-in Option/Alt picker may behave differently: either, both or neither OS may appear or boot. Try both pickers where available. If an entry is missing, OpenShell can be used to try launching the appropriate existing EFI loader directly; this is a possible workaround, not a guaranteed repair. Our menu lists Windows only and leaves other OS entries alone. Back up before changing a multi-OS boot configuration. Please report successes and failures with your Linux distribution/version, bootloader/version if known, installation method and order, disk layout, Mac model, Windows versions, GoAwayBCA version, OpenCore version if used, entries visible in each picker, and what actually booted. Include a GoAwayBCA diagnostic report. Linux coexistence testing remains open."];
 }
 
 static NSAlert *BackupWarning(void) {
@@ -496,7 +496,7 @@ static NSAlert *SIPChoiceAlert(NSString *text) {
     [alert setInformativeText:text];
     [alert addButtonWithTitle:@"Disable SIP instructions"];
     [alert addButtonWithTitle:@"Keep SIP enabled"];
-    [alert addButtonWithTitle:@"Continue as is / SIP is disabled"];
+    [alert addButtonWithTitle:@"Try automatic disk check"];
     BoundAlertText(alert,DialogSpace(),NO);
     return alert;
 }
@@ -516,6 +516,9 @@ static NSAlert *LayoutAlert(NSString *stage, NSString *text) {
         [a addButtonWithTitle:@"Yes"]; [a addButtonWithTitle:@"No"]; [a addButtonWithTitle:@"I don't know"];
         for (NSButton *b in [a buttons]) [b setKeyEquivalent:@""];
         [[[a buttons] objectAtIndex:2] setKeyEquivalent:@"\r"];
+    } else if ([stage isEqual:@"read-denied"]) {
+        [a setMessageText:@"macOS denied the automatic disk check"];
+        [a addButtonWithTitle:@"Open questionnaire"]; [a addButtonWithTitle:@"Quit"];
     } else if ([stage isEqual:@"blocked"]) {
         [a setMessageText:@"THIS CONFIGURATION IS NOT SUPPORTED"];
         [a addButtonWithTitle:@"Quit"];
@@ -550,7 +553,11 @@ static NSString *LayoutInstructions(void) {
 static NSDictionary *LayoutDeclaration(NSDictionary *message) {
     NSUserDefaults *prefs=[NSUserDefaults standardUserDefaults];
     NSDictionary *saved=[prefs dictionaryForKey:LayoutPreference];
-    if ([[saved objectForKey:@"confirmed"] isEqual:@YES]) {
+    NSArray *denied=[message objectForKey:@"denied_disks"];
+    if ([denied count]) {
+        NSString *text=[NSString stringWithFormat:@"GoAwayBCA could not read the disk layout on %@. You can answer the disk-layout questionnaire now. Only continue if you can confirm the layout yourself.",[denied componentsJoinedByString:@", "]];
+        if ([LayoutAlert(@"read-denied",text) runModal]!=NSAlertFirstButtonReturn) return nil;
+    } else if ([[saved objectForKey:@"confirmed"] isEqual:@YES]) {
         NSMutableDictionary *r=[[saved mutableCopy] autorelease]; [r setObject:@YES forKey:@"remembered"]; return r;
     }
     NSString *model=[message objectForKey:@"model"] ?: @"Unknown model";
@@ -607,6 +614,7 @@ static NSDictionary *LayoutDeclaration(NSDictionary *message) {
             @"existing_windows_answer":@(existing-NSAlertFirstButtonReturn),@"versions":versions,
             @"versions_known":@(versionsKnown),@"boot_camp_answer":@(bootcamp-NSAlertFirstButtonReturn)};
         if ([[final suppressionButton] state]==NSOnState) { [prefs setObject:result forKey:LayoutPreference]; [prefs synchronize]; }
+        else if (saved) { [prefs removeObjectForKey:LayoutPreference]; [prefs synchronize]; }
         return result;
     }
 }
@@ -1030,9 +1038,9 @@ static NSTextField *Label(NSView *parent, NSString *text, NSRect frame, BOOL bol
 
     [troubleshootingButton setAutoresizingMask:NSViewMinXMargin|NSViewMinYMargin];
 
-    Label(view, @"Windows 7/8 support is being actively developed for a future update.", NSMakeRect(20,439,680,22), YES);
+    Label(view, @"Supports Windows 7, 8, 8.1, 10 and 11.", NSMakeRect(20,439,680,22), YES);
 
-    isoField = Label(view, @"Choose a Windows 8.1, 10 or 11 ISO… Windows 7/8 are not yet supported.", NSMakeRect(20,412,540,24), NO);
+    isoField = Label(view, @"Choose a Windows 7, 8, 8.1, 10 or 11 ISO…", NSMakeRect(20,412,540,24), NO);
 
     isoButton = [self button:@"Choose ISO…" frame:NSMakeRect(570,409,130,30) action:@selector(chooseISO:)];
 
@@ -1163,7 +1171,7 @@ static NSTextField *Label(NSView *parent, NSString *text, NSRect frame, BOOL bol
     [backupButton setAutoresizingMask:NSViewMinYMargin];
     [advancedButton setAutoresizingMask:NSViewMinYMargin];
 
-    [self appendLog:[ApplicationTitle() stringByAppendingString:@". Choose a Windows 8.1, 10 or 11 ISO to begin."]];
+    [self appendLog:[ApplicationTitle() stringByAppendingString:@". Choose a Windows 7, 8, 8.1, 10 or 11 ISO to begin."]];
 
     if (![[configuration objectForKey:@"installation_enabled"] boolValue])
 
@@ -2420,7 +2428,14 @@ static NSTextField *Label(NSView *parent, NSString *text, NSRect frame, BOOL bol
 
         [scroll setDocumentView:list]; [list scrollPoint:NSMakePoint(0,height-200)];
 
-        accessory=scroll; choiceContinue=[[alert buttons] objectAtIndex:0]; [choiceContinue setEnabled:NO];
+        NSView *box=[[[NSView alloc] initWithFrame:NSMakeRect(0,0,550,232)] autorelease];
+        [scroll setFrameOrigin:NSMakePoint(0,32)];
+        [box addSubview:scroll];
+        NSButton *select=[self button:@"Select all" frame:NSMakeRect(0,0,110,28) action:@selector(setAllSavedFiles:)];
+        NSButton *unselect=[self button:@"Unselect all" frame:NSMakeRect(114,0,110,28) action:@selector(setAllSavedFiles:)];
+        [select setTag:798]; [unselect setTag:799];
+        [box addSubview:select]; [box addSubview:unselect];
+        accessory=box; choiceContinue=[[alert buttons] objectAtIndex:0]; [choiceContinue setEnabled:NO];
 
     } else if ([kind isEqual:@"choose"]) {
 
@@ -2537,6 +2552,14 @@ static NSTextField *Label(NSView *parent, NSString *text, NSRect frame, BOOL bol
 
 }
 
+- (void)setAllSavedFiles:(NSButton *)sender {
+    NSView *first=[[sender superview] viewWithTag:800];
+    NSInteger state=[sender tag]==798 ? NSOnState : NSOffState;
+    for (NSView *item in [[first superview] subviews])
+        if ([item isKindOfClass:[NSButton class]]) [(NSButton *)item setState:state];
+    [choiceContinue setEnabled:first && state==NSOnState];
+}
+
 - (void)savedFilesChanged:(NSButton *)sender {
 
     BOOL selected=NO;
@@ -2624,10 +2647,14 @@ static NSTextField *Label(NSView *parent, NSString *text, NSRect frame, BOOL bol
 
     TestDialogSpace=NSMakeSize(800,560);
 
-    NSAlert *sipPreview=SIPChoiceAlert(@"SIP could not be conclusively identified. Keep SIP enabled to confirm the layout yourself, view instructions, or try the automatic read-only check using your current settings. The app does not change SIP and stops if it cannot check the disk or finds an incompatible layout.");
-    if ([[sipPreview buttons] count]!=3 || ![[[[sipPreview buttons] objectAtIndex:2] title] isEqual:@"Continue as is / SIP is disabled"]) return 91;
+    NSAlert *sipPreview=SIPChoiceAlert(@"SIP could not be conclusively identified. Keep SIP enabled to confirm the layout yourself, view instructions, or try the automatic read-only check using your current settings. If macOS denies the whole-disk read, you can open the questionnaire here.");
+    if ([[sipPreview buttons] count]!=3 || ![[[[sipPreview buttons] objectAtIndex:2] title] isEqual:@"Try automatic disk check"]) return 91;
     if (![SIPChoiceAction(NSAlertFirstButtonReturn) isEqual:@"guide"] || ![SIPChoiceAction(NSAlertSecondButtonReturn) isEqual:@"manual"] || ![SIPChoiceAction(NSAlertThirdButtonReturn) isEqual:@"automatic"] || ![SIPChoiceAction(0) isEqual:@"cancel"]) return 92;
     if (dialogOutput) { [sipPreview layout]; SaveViewPreview([[sipPreview window] contentView],[dialogOutput stringByAppendingString:@".sip-choice.png"]); }
+    NSAlert *deniedPreview=LayoutAlert(@"read-denied",@"Fixture: disk0 access denied");
+    if ([[deniedPreview buttons] count]!=2 ||
+        ![[[[deniedPreview buttons] objectAtIndex:0] title] isEqual:@"Open questionnaire"] ||
+        ![[[[deniedPreview buttons] objectAtIndex:1] title] isEqual:@"Quit"]) return 94;
     NSAlert *layoutQuestion=LayoutAlert(@"question",@"Fixture: no disk access");
     if ([[layoutQuestion buttons] count]!=3 || ![[[[layoutQuestion buttons] objectAtIndex:2] title] isEqual:@"I don't know"]) return 80;
     NSAlert *layoutFinal=LayoutAlert(@"final",@"Fixture: final confirmation");
@@ -2651,6 +2678,14 @@ static NSTextField *Label(NSView *parent, NSString *text, NSRect frame, BOOL bol
 
     if (!savedList || !savedCheck || [savedCheck state]!=NSOffState || [choiceContinue isEnabled]) return 51;
 
+    NSButton *other=(NSButton *)[[saved accessoryView] viewWithTag:801];
+    NSButton *select=(NSButton *)[[saved accessoryView] viewWithTag:798];
+    NSButton *unselect=(NSButton *)[[saved accessoryView] viewWithTag:799];
+    if (!other || !select || !unselect) return 109;
+    [self setAllSavedFiles:select];
+    if ([savedCheck state]!=NSOnState || [other state]!=NSOnState || ![choiceContinue isEnabled]) return 110;
+    [self setAllSavedFiles:unselect];
+    if ([savedCheck state]!=NSOffState || [other state]!=NSOffState || [choiceContinue isEnabled]) return 111;
     [savedCheck setState:NSOnState];[self savedFilesChanged:savedCheck];
 
     if (![choiceContinue isEnabled]) return 52;

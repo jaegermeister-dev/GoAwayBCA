@@ -171,7 +171,7 @@ class MultiBootInstaller(InstallationManager):
         detected_model=run(['/usr/sbin/sysctl','-n','hw.model']).decode().strip()
         model=mac_compatibility.confirm_model(self.interaction,detected_model)
         self.confirmed_model=model
-        self.note('GoAwayBCA: Windows 8.1 / 10 / 11. OpenCore is recommended.')
+        self.note('GoAwayBCA: Windows 7 / 8 / 8.1 / 10 / 11. OpenCore is recommended.')
         self.note('No partition resizing, default-boot changes, automatic restart or automatic driver installation.')
         initial_scan=None
         if early_scan:
@@ -222,11 +222,14 @@ class MultiBootInstaller(InstallationManager):
         phase(self.note,'Checking existing Windows installations and boot ownership')
         scan=self.scan();write_receipt(self.session/'installation-scan.json',scan)
         targets=eligible_targets(inventory(),scan)
+        if edition['family'] in ('Windows 7','Windows 8'):
+            targets=[t for t in targets if t['disk'].get('Internal') is True]
         require(targets,'No eligible empty exFAT/NTFS partition. Erase an existing Windows installation through Manage Installations first.')
         from destination_picker import choose as choose_destination
         target=choose_destination(self,targets,edition['family'])
         import standard_boot
-        custom_menu=standard_boot.choose(self,scan['installations'],target)
+        custom_menu=(edition['family'] in ('Windows 7','Windows 8') or
+                     standard_boot.choose(self,scan['installations'],target))
         entry_title=prompt_entry_name(self.interaction,edition['family']) if custom_menu else edition['family']
         from disk_layout import require_windows_sector_support
         import win7_sector

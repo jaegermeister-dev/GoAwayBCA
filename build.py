@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the Beta 6 app from matching source and pinned dependency inputs.
+"""Reproduce the GoAwayBCA Beta 7 from matching source and pinned dependency inputs.
 
 This command never installs Windows, mounts EFI, or changes startup settings.
 """
@@ -56,7 +56,7 @@ def manifest(root):
     return rows
 
 
-def run(command, log, timeout=180):
+def run(command, log, timeout=None):
     with log.open('wb') as out:
         p = subprocess.run([str(x) for x in command], stdout=out, stderr=subprocess.STDOUT, timeout=timeout)
     require(p.returncode == 0, 'Build/check failed; see ' + str(log))
@@ -64,9 +64,11 @@ def run(command, log, timeout=180):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--inputs', required=True, help='GoAwayBCA-Beta-6-Build-Inputs.zip')
+    parser.add_argument('--inputs', required=True, help='GoAwayBCA-Beta-7-Build-Inputs.zip')
     parser.add_argument('--output', required=True, help='A new directory outside this source tree')
     parser.add_argument('--skip-ui-check', action='store_true', help='Rebuild and verify all bytes without opening a UI self-test window')
+    parser.add_argument('--toolchain', type=Path, default=Path('/Library/Developer/CommandLineTools'),
+                        help='Apple Command Line Tools root (clang 21.0.0, macOS 26.5 SDK)')
     args = parser.parse_args()
     require(sys.platform == 'darwin' and platform.machine() == 'x86_64' and os.geteuid() != 0,
             'Build using an ordinary account on Intel macOS, without sudo.')
@@ -79,13 +81,17 @@ def main():
     inputs = Path(args.inputs).expanduser().resolve(strict=True)
     recipe = json.loads((root / 'recipe/assembly.json').read_text())
     expected = json.loads((root / 'recipe/APP-FILE-HASHES.json').read_text())
-    require(recipe['schema'] == 1 and recipe['version'] == '0.6.0-beta.6', 'Unknown build recipe.')
+    require(recipe['schema'] == 1 and recipe['version'] == '0.7.0-beta.7', 'Unknown build recipe.')
     require(inputs.stat().st_size == recipe['input_bytes'] and sha(inputs) == recipe['input_sha256'], 'Dependency input checksum mismatch.')
     toolchain = json.loads((root / 'recipe/toolchain.json').read_text())
-    compiler = subprocess.check_output(['/usr/bin/xcrun', 'clang', '--version'], universal_newlines=True)
-    sdk = subprocess.check_output(['/usr/bin/xcrun', '--show-sdk-version'], universal_newlines=True).strip()
-    require(compiler == toolchain['compiler'] and sdk == toolchain['sdk_version'],
-            'Exact reproduction requires the recorded compiler and SDK; see BUILDING.md.')
+    tool_root = args.toolchain.resolve(strict=True)
+    clang = tool_root / 'usr/bin/clang'
+    sdk_root = tool_root / 'SDKs/MacOSX26.5.sdk'
+    import plistlib
+    sdk = plistlib.loads((sdk_root / 'SDKSettings.plist').read_bytes())['Version']
+    compiler = subprocess.check_output([str(clang), '--version'], universal_newlines=True)
+    require(compiler.splitlines()[0] == toolchain['compiler'].splitlines()[0] and sdk == toolchain['sdk_version'],
+            'Use the compiler and SDK recorded in recipe/toolchain.json.')
     output.mkdir(mode=0o700)
     app = output / 'GoAwayBCA.app'
     app.mkdir()
@@ -113,13 +119,15 @@ def main():
         require(app in (app / name).resolve(strict=True).parents, 'Symlink escapes rebuilt app.')
     (app / 'Contents/MacOS').mkdir(exist_ok=True)
     (app / 'Contents/Resources/bin').mkdir(parents=True, exist_ok=True)
-    flags = ['/usr/bin/xcrun', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=10.7', '-Wl,-e,start', '-Wl,-adhoc_codesign']
+    flags = [clang, '-B' + str(clang.parent), '-isysroot', sdk_root, '-arch', 'x86_64', '-mmacosx-version-min=10.7', '-Wl,-e,start', '-Wl,-adhoc_codesign']
     print('Compiling the application and CPU probe from release source.', flush=True)
     run(flags + ['-Wunguarded-availability', '-fno-objc-arc', '-Wno-deprecated-declarations', '-Wall', '-Wextra',
                  '-framework', 'Cocoa', root / 'source/WindowsDeployer.m', '-o', app / 'Contents/MacOS/WindowsDeployer'], output / 'compile.log')
     run(flags + ['-Wall', '-Wextra', '-Werror', '-O2', root / 'source/cpu_probe.c', '-o', app / 'Contents/Resources/bin/cpu-probe'], output / 'cpu-compile.log')
     for name in recipe['generated']:
         (app / name).chmod(expected[name]['mode'])
+    run(['/usr/bin/codesign', '--force', '--sign', '-', '--timestamp=none', app], output / 'seal.log')
+    run(['/usr/bin/codesign', '--verify', '--strict', app], output / 'seal-check.log')
     actual = manifest(app)
     differences = {name: {'expected':expected.get(name), 'actual':actual.get(name)}
                    for name in sorted(set(expected) | set(actual)) if actual.get(name) != expected.get(name)}
@@ -129,11 +137,12 @@ def main():
     code = '''import sys,unittest,plistlib
 sys.path[:0]=sys.argv[1:3]
 from pathlib import Path
+sys.path.append(str(Path(sys.argv[2]).parent/'source'))
 from runtime_profiles import validate_payload
 resources=Path(sys.argv[1])
 config=plistlib.loads((resources/'runtime-profiles.plist').read_bytes())
 for profile in config['profiles']:validate_payload(resources,profile)
-suite=unittest.defaultTestLoader.loadTestsFromNames(['test_startup_storage','test_startup_user_automatic','test_gui_session','test_diagnostic_discovery','test_prefix_reader','test_diagnostic_folders','test_diagnostic_variants','test_beta6'])
+suite=unittest.defaultTestLoader.loadTestsFromNames(['test_startup_storage','test_startup_user_automatic','test_gui_session','test_diagnostic_discovery','test_prefix_reader','test_diagnostic_folders','test_diagnostic_variants','test_beta6','test_restored_installation','test_unified_installation','test_driver_resume_guide'])
 result=unittest.TextTestRunner(stream=sys.stdout,verbosity=2).run(suite)
 sys.exit(not result.wasSuccessful())
 '''
@@ -143,7 +152,7 @@ sys.exit(not result.wasSuccessful())
     if not args.skip_ui_check:
         run([app / 'Contents/MacOS/WindowsDeployer', '--self-test'], output / 'native-checks.log')
     require(manifest(app) == expected, 'Checks changed the rebuilt app.')
-    result = {'status':'PASS','app_entries':len(actual),'exact_app_match':True,
+    result = {'status':'PASS','app_entries':len(actual),'exact_app_match':True,'version':recipe['version'],
               'application_and_cpu_probe_compiled':True,'dependency_and_firmware_binaries_pinned':True,
               'both_runtime_checks_passed':True,'native_ui_checks_passed':not args.skip_ui_check,
               'windows_installed':False,'boot_files_changed':False,

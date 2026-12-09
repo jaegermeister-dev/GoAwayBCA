@@ -9,7 +9,7 @@ from backtoseven_experimental_policy import installation_choice, WARNING
 D='aaaaaaaa-1111-4111-8111-111111111111'
 E='cccccccc-3333-4333-8333-333333333333'
 P=['bbbbbbbb-2222-4222-8222-222222222222','dddddddd-4444-4444-8444-444444444444','eeeeeeee-5555-4555-8555-555555555555']
-ROOT=Path(__file__).parent
+from install_windows7 import ROOT
 
 def store(i):
     raw=(ROOT/('BCD.template','BCD81.template','BCD10.template')[i]).read_bytes()

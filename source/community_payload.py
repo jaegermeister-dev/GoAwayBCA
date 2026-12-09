@@ -39,7 +39,7 @@ def select_files(manifest,model,family,opt_in):
     if not opt_in:return []
     require(model in MODELS and family=='Windows 7','Community pack is only for Windows 7 on 11,5/11,4')
     require(manifest.get('status')=='PASS' and manifest.get('private_engineering_only') is True,
-            'Expected the audited private payload inventory')
+            'Expected the verified driver inventory')
     rows=manifest.get('files')
     require(type(rows) is list and 0<len(rows)<=4096,'Invalid payload inventory')
     found=set();selected=[];components=set()
