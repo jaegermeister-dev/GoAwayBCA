@@ -1,5 +1,7 @@
 # GoAwayBCA
 
+THERE IS A KNOWN ISSUE WITH YOSEMITE, AND THIS MAY AFFECT MAVERICKS 10.9 TO SIERRA 10.12. IF YOU EXPERIENCE ISSUES WITH GOAWAYBCA, IT IS RECOMMENDED THAT YOU USE MOJAVE OR ABOVE FOR THE TIME BEING. HIGH SIERRA MAY ALSO WORK, BUT MOJAVE IS THE RECOMMENDED MINIMUM AT THIS TIME.
+
 **Install and manage Windows on Intel Macs from macOS, without making a USB installer.**
 
 [Download GoAwayBCA](https://github.com/jaegermeister-dev/GoAwayBCA/releases/latest) · [Report an issue](https://github.com/jaegermeister-dev/GoAwayBCA/issues) · [r/GoAwayBCA](https://www.reddit.com/r/GoAwayBCA/) · [Changelog](CHANGELOG.md)
